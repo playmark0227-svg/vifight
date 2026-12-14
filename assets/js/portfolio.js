@@ -1,7 +1,7 @@
 /* =============================================================
    ViFight — ポートフォリオ（案件一覧）
    ============================================================= */
-import { PROJECTS, CATEGORIES } from './portfolio-data.js?v=20261107b';
+import { PROJECTS, CATEGORIES } from './portfolio-data.js?v=20261214a';
 
 const $ = (id) => document.getElementById(id);
 const gridEl = $('pf-grid');
@@ -94,7 +94,7 @@ function openModal(slug) {
       <p class="pf-m-desc">${esc(p.summary)}</p>
 
       <section class="pf-m-sec">
-        <h3>こだわったところ</h3>
+        <h3>設計の工夫</h3>
         <div class="pf-points">
           ${p.points.map((pt) => `
             <div class="pf-point">
@@ -115,11 +115,12 @@ function openModal(slug) {
       </section>
 
       <div class="pf-m-actions">
-        ${p.url ? `<a class="pf-m-btn" href="${esc(p.url)}" target="_blank" rel="noopener">サイトを見る <span aria-hidden="true">↗</span></a>` : ''}
-        <a class="pf-m-btn pf-m-btn--ghost" href="index.html#contact">似た制作を相談する</a>
+        ${p.url ? `<a class="pf-m-btn" href="${esc(p.url)}" target="_blank" rel="noopener">${p.slug === 'vifight' ? '現在のサイトを見る' : 'サイトを見る'} <span aria-hidden="true">↗</span></a>` : ''}
+        <a class="pf-m-btn pf-m-btn--ghost" href="index.html#contact">制作を相談する</a>
       </div>
     </div>`;
   modal.classList.add('open');
+  mBody.scrollTop = 0;
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   $('pf-modal-close').focus();

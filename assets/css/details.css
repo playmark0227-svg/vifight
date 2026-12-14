@@ -1,0 +1,331 @@
+/* 事業内容・ご依頼の流れ */
+.service-item-inner,
+.flow-step {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(2rem, 4vw, 3.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.service-num,
+.flow-step-num {
+  font: 500 0.9375rem/1.5 var(--latin);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.service-content,
+.flow-step-content {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.25rem 4%;
+}
+
+.service-title,
+.flow-step-content h3,
+.tab-callout h3 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.service-desc,
+.flow-step-content p,
+.tab-callout p,
+.faq-answer,
+.contact-lead {
+  line-height: 1.95;
+}
+
+.service-tags {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  padding-left: 1em;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.service-tags li {
+  list-style: disc;
+}
+
+.service-tags li::marker {
+  color: var(--accent);
+}
+
+.tab-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--soft);
+}
+
+.tab-callout p {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+.tab-callout-btn,
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-shrink: 0;
+  min-height: 3.625rem;
+  padding: 1rem 1.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.tab-callout-btn:hover,
+.form-submit:enabled:hover {
+  background: var(--accent);
+}
+
+/* よくある質問 */
+.faq-item {
+  border-top: 1px solid var(--line);
+}
+
+.faq-question {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+  text-align: left;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.75;
+  cursor: pointer;
+}
+
+.faq-question:hover,
+.faq-item.active .faq-question {
+  color: var(--accent);
+}
+
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
+.faq-icon span {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+
+.faq-icon span:last-child {
+  transform: rotate(90deg);
+}
+
+/* 初期化前やJavaScript無効時にも回答とリンクを読めるようにする */
+.faq-question:not([aria-expanded]) .faq-icon,
+.faq-item.active .faq-icon span:last-child,
+.faq-question[aria-expanded="false"] + .faq-answer {
+  display: none;
+}
+
+.faq-answer {
+  max-width: 48rem;
+  padding-bottom: 2rem;
+  color: var(--muted);
+}
+
+.faq-answer a,
+.contact-grid a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+/* お問い合わせ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 9%;
+}
+
+.contact-form { grid-area: 1 / 2 / 3 / 3; }
+
+.contact-trust {
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.15em;
+  line-height: 2;
+}
+
+.contact-trust li {
+  list-style: disc;
+}
+
+.contact-trust li::marker,
+.contact-trust strong {
+  color: var(--accent);
+}
+
+.contact-detail {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.05rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.contact-label,
+.contact-payment {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.contact-social {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.contact-payment a {
+  display: inline-block;
+  margin-top: 0.5em;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-group label span,
+.consent-text .req {
+  font-size: 0.8125rem;
+  margin-left: 0.35em;
+  color: var(--accent);
+}
+
+.form-group :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #9eaead;
+  border-radius: 4px;
+  background-color: var(--paper);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+
+.form-group textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.form-group :focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  line-height: 1.7;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.consent-box {
+  display: none;
+}
+
+.consent-label input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  margin-top: 0.18rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.form-submit:disabled {
+  cursor: default;
+}
+
+.form-submit svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+@media (max-width: 900px) {
+  .service-content,
+  .flow-step-content,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-grid { row-gap: 2rem; }
+  .contact-trust { margin-bottom: 0; }
+  .contact-form { grid-area: auto; }
+
+  .service-tags {
+    grid-column: auto;
+  }
+
+  .tab-callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-item-inner,
+  .flow-step,
+  .contact-detail {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .service-content,
+  .flow-step-content {
+    row-gap: 1rem;
+  }
+
+  .tab-callout-btn {
+    width: 100%;
+    gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+}
