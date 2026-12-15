@@ -2,25 +2,31 @@
 .service-item-inner,
 .flow-step {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: 2.25rem minmax(0, 1fr);
   align-items: baseline;
   column-gap: clamp(1rem, 3vw, 3rem);
-  padding-block: clamp(2rem, 4vw, 3.75rem);
+  padding-block: clamp(2rem, 4.5vw, 4.5rem);
   border-top: 1px solid var(--line);
+}
+
+.service-item:first-child .service-item-inner,
+.flow-step:first-child,
+.faq-item:first-child {
+  border-top-color: var(--ink);
 }
 
 .service-num,
 .flow-step-num {
-  font: 500 0.9375rem/1.5 var(--latin);
+  justify-self: start;
+  font: 700 1.125rem/1.4 var(--latin);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  color: var(--accent);
+  border-bottom: 3px solid var(--orange);
 }
 
 .service-content,
 .flow-step-content {
   display: grid;
-  grid-template-columns: 36% minmax(0, 1fr);
+  grid-template-columns: 39% minmax(0, 1fr);
   align-items: baseline;
   gap: 1.25rem 4%;
 }
@@ -28,16 +34,17 @@
 .service-title,
 .flow-step-content h3,
 .tab-callout h3 {
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.55;
+  font-size: clamp(1.375rem, 2.45vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  font-feature-settings: "palt";
 }
 
 .service-desc,
 .flow-step-content p,
 .tab-callout p,
-.faq-answer,
-.contact-lead {
+.faq-answer {
   line-height: 1.95;
 }
 
@@ -45,19 +52,15 @@
   grid-column: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.6rem;
-  padding-left: 1em;
-  color: var(--muted);
+  gap: 0.625rem 1.25rem;
+  font-weight: 700;
   font-size: 0.875rem;
   line-height: 1.75;
 }
 
 .service-tags li {
-  list-style: disc;
-}
-
-.service-tags li::marker {
-  color: var(--accent);
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .tab-callout {
@@ -65,13 +68,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 4vw, 4rem);
   background: var(--soft);
 }
 
 .tab-callout p {
   margin-top: 0.6rem;
-  color: var(--muted);
 }
 
 .tab-callout-btn,
@@ -79,26 +81,47 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: clamp(1rem, 5vw, 5rem);
   flex-shrink: 0;
-  min-height: 3.625rem;
-  padding: 1rem 1.75rem;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 4px;
-  font-weight: 500;
+  padding: 1rem clamp(1rem, 2vw, 2rem);
+  background: var(--orange);
+  color: var(--ink);
+  border-radius: 9px;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-weight: 700;
   line-height: 1.5;
   cursor: pointer;
 }
 
+.tab-callout-btn span,
+.form-submit svg {
+  display: grid;
+  place-items: center;
+  width: clamp(2.25rem, 3.5vw, 3.25rem);
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid;
+  border-radius: 50%;
+  font: 400 1.25rem/1 var(--latin);
+}
+
+.form-submit svg {
+  padding: 0.45rem;
+}
+
 .tab-callout-btn:hover,
 .form-submit:enabled:hover {
-  background: var(--accent);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* よくある質問 */
 .faq-item {
   border-top: 1px solid var(--line);
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .faq-question {
@@ -109,29 +132,31 @@
   gap: 1.25rem;
   padding-block: clamp(1.25rem, 2.5vw, 2rem);
   text-align: left;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  font-weight: 500;
+  font-size: clamp(1.0625rem, 1.65vw, 1.5rem);
+  font-weight: 700;
   line-height: 1.75;
   cursor: pointer;
 }
 
-.faq-question:hover,
-.faq-item.active .faq-question {
-  color: var(--accent);
+.faq-question:hover .faq-icon,
+.faq-item.active .faq-icon {
+  border-color: var(--orange);
+  background: var(--orange);
 }
 
 .faq-icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--accent);
+  width: clamp(2rem, 3.25vw, 2.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--line);
 }
 
 .faq-icon span {
   grid-area: 1 / 1;
-  width: 100%;
+  width: 45%;
   height: 2px;
   background: currentColor;
 }
@@ -150,14 +175,18 @@
 .faq-answer {
   max-width: 48rem;
   padding-bottom: 2rem;
-  color: var(--muted);
 }
 
 .faq-answer a,
 .contact-grid a {
-  color: var(--accent);
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.22em;
+}
+
+.faq-answer a:hover,
+.contact-grid a:hover {
+  color: var(--accent);
 }
 
 /* お問い合わせ */
@@ -168,7 +197,11 @@
   gap: 0 9%;
 }
 
-.contact-form { grid-area: 1 / 2 / 3 / 3; }
+.contact-lead {
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.7;
+}
 
 .contact-trust {
   margin: 1.5rem 0 2rem;
@@ -180,9 +213,8 @@
   list-style: disc;
 }
 
-.contact-trust li::marker,
-.contact-trust strong {
-  color: var(--accent);
+.contact-trust li::marker {
+  color: var(--orange);
 }
 
 .contact-detail {
@@ -199,7 +231,10 @@
 .contact-label,
 .contact-payment {
   font-size: 0.875rem;
-  color: var(--muted);
+}
+
+.contact-label {
+  font-weight: 700;
 }
 
 .contact-social {
@@ -213,6 +248,7 @@
 }
 
 .contact-form {
+  grid-area: 1 / 2 / 3 / 3;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
@@ -221,7 +257,7 @@
 
 .form-group label {
   display: block;
-  font-weight: 500;
+  font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
@@ -230,15 +266,17 @@
   font-size: 0.8125rem;
   margin-left: 0.35em;
   color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .form-group :is(input, textarea, select) {
   display: block;
   width: 100%;
   padding: 0.875rem 1rem;
-  border: 1px solid #9eaead;
-  border-radius: 4px;
-  background-color: var(--paper);
+  border: 1px solid #aaa9a7;
+  border-radius: 6px;
+  background-color: var(--soft);
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -249,12 +287,13 @@
 }
 
 .form-group textarea::placeholder {
-  color: var(--muted);
+  color: #626265;
   opacity: 1;
 }
 
 .form-group :focus {
-  outline: 2px solid var(--accent);
+  background: var(--paper);
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 
@@ -276,17 +315,13 @@
   height: 1.25rem;
   flex: none;
   margin-top: 0.18rem;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
   cursor: pointer;
 }
 
 .form-submit:disabled {
-  cursor: default;
-}
-
-.form-submit svg {
-  width: 1.375rem;
-  height: 1.375rem;
+  background: var(--line);
+  cursor: wait;
 }
 
 @media (max-width: 900px) {

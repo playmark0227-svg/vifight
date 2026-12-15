@@ -6,9 +6,9 @@
   <title>実績ギャラリー｜ViFight</title>
   <meta name="description" content="札幌・中標津町のViFightが手がけた、印刷会社や飲食店のホームページ、求人・地域情報ポータルサイトなどを写真で紹介します。">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#112535">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://vifight.com/works.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23112535'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff702b'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='600' fill='%2319191f' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ViFight">
@@ -18,11 +18,10 @@
   <meta property="og:image" content="https://vifight.com/assets/images/works/print-company.jpg">
 
   <link rel="stylesheet" href="assets/css/works.css?v=20261214a">
+  <link rel="stylesheet" href="assets/css/gallery-theme.css?v=20261215a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" onload="this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
 
   <script type="application/ld+json">
   {
@@ -37,20 +36,27 @@
 </head>
 <body class="works-page">
 
-  <header class="wk-header">
-    <a href="index.html" class="wk-logo">ViFight</a>
-    <nav class="wk-nav">
+  <header class="gallery-header">
+    <a href="index.html" class="gallery-logo" aria-label="ViFight ホーム">
+      <img src="assets/images/vifight.svg" alt="ViFight" width="170" height="27">
+    </a>
+    <nav aria-label="メインメニュー">
+      <a class="gallery-home" href="index.html" aria-label="ホームに戻る">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        <span>ホームに戻る</span>
+      </a>
+      <a href="index.html#services">サービス</a>
       <a href="portfolio.html">制作事例</a>
-      <a href="index.html#contact" class="wk-nav-cta">お問い合わせ</a>
+      <a class="gallery-contact" href="index.html#contact">お問い合わせ</a>
     </nav>
   </header>
 
   <main class="wk-main">
-    <section class="wk-hero">
-      <div class="wk-hero-inner">
-        <p class="wk-eyebrow">Works</p>
-        <h1 class="wk-title">実績ギャラリー</h1>
-        <p class="wk-lead">印刷会社や飲食店のホームページ、求人・地域情報のポータルサイトなどを紹介します。写真を選ぶと拡大できます。</p>
+    <section class="gallery-hero">
+      <p lang="en">Works<span>.</span></p>
+      <div>
+        <h1>実績ギャラリー</h1>
+        <p>印刷会社や飲食店のホームページ、求人・地域情報のポータルサイトなどを紹介します。写真を選ぶと拡大できます。</p>
       </div>
     </section>
 
@@ -59,17 +65,18 @@
 
     <section class="wk-grid" id="works-grid" aria-label="実績ギャラリー"></section>
 
-    <section class="wk-cta">
+    <section class="gallery-cta">
       <h2>制作のご相談</h2>
       <p>初回のご相談とお見積もりは無料です。2営業日以内に返信します。</p>
-      <a href="index.html#contact" class="wk-cta-btn">無料で相談する <span aria-hidden="true">→</span></a>
+      <a href="index.html#contact" class="gallery-contact">無料で相談する <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
-  <footer class="wk-footer">
+  <footer class="gallery-footer">
     <p>&copy; 2023–2026 ViFight. All Rights Reserved.</p>
-    <nav class="wk-footer-nav">
+    <nav aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
+      <a href="portfolio.html">制作事例</a>
       <a href="index.html#services">サービス</a>
       <a href="index.html#contact">お問い合わせ</a>
       <a href="privacy.html">プライバシーポリシー</a>
@@ -77,7 +84,7 @@
   </footer>
 
   <!-- Lightbox -->
-  <div class="wk-lightbox" id="lightbox" aria-hidden="true">
+  <div class="wk-lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="wk-lb-backdrop" data-lb-close></div>
     <button class="wk-lb-close" data-lb-close aria-label="閉じる">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>

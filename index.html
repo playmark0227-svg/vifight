@@ -7,11 +7,11 @@
   <meta name="description" content="北海道の中標津町と札幌市を拠点に、ホームページ制作、システム・アプリ開発、SNS運用、生成AI研修を行っています。制作実績や料金、ご依頼の流れをご覧いただけます。初回相談とお見積もりは無料です。">
   <meta name="author" content="ViFight">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#112535">
+  <meta name="theme-color" content="#ff702b">
   <link rel="canonical" href="https://vifight.com/">
 
   <!-- Favicon (inline SVG, no extra request) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23112535'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff702b'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='600' fill='%2319191f' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -20,8 +20,8 @@
   <meta property="og:description" content="北海道の中標津町と札幌市を拠点に、ホームページ制作、システム・アプリ開発、SNS運用、生成AI研修を行っています。制作実績や料金、ご依頼の流れをご覧いただけます。初回相談とお見積もりは無料です。">
   <meta property="og:url" content="https://vifight.com/">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://vifight.com/assets/images/hero/biei-share.jpg">
-  <meta property="og:image:alt" content="北海道・美瑛の雪原と山並み">
+  <meta property="og:image" content="https://vifight.com/assets/images/hero/vifight-share.jpg">
+  <meta property="og:image:alt" content="ViFight｜サイトをつくる。裏側の仕事も、整える。">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -29,26 +29,29 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ViFight（ヴィファイト）｜北海道・中標津と札幌のWeb制作・システム開発">
   <meta name="twitter:description" content="北海道の中標津町と札幌市を拠点に、ホームページ制作、システム・アプリ開発、SNS運用、生成AI研修を行っています。制作実績や料金、ご依頼の流れをご覧いただけます。初回相談とお見積もりは無料です。">
-  <meta name="twitter:image" content="https://vifight.com/assets/images/hero/biei-share.jpg">
+  <meta name="twitter:image" content="https://vifight.com/assets/images/hero/vifight-share.jpg">
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261214a">
-  <link rel="stylesheet" href="assets/css/details.css?v=20261214a">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261215a">
+  <link rel="stylesheet" href="assets/css/details.css?v=20261215a">
+  <link rel="stylesheet" href="assets/css/guide.css?v=20261215a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
   <noscript>
     <style>
       .view:not(.is-active) { display: block; }
-      .menu-toggle { display: none; }
+      .menu-toggle, .playback, .steps, .guide-band, .guide-float, .service-toggle, #navigation .guide-link { display: none; }
       .site-header { position: static; }
-      #navigation { display: flex; position: static; flex-wrap: wrap; padding: 0; gap: 1em; }
+      .site-header:not(.open) #navigation { display: flex; position: static; flex-wrap: wrap; padding: 0; gap: 1em; }
       .masthead { height: auto; padding-block: 1em; flex-wrap: wrap; }
     </style>
   </noscript>
-  <script src="assets/js/main.js?v=20261214a" defer></script>
+  <script src="assets/js/main.js?v=20261215a" defer></script>
+
+  <script src="assets/js/guide.js?v=20261215a" defer></script>
 
   <!-- Web app manifest -->
-  <link rel="manifest" href="site.webmanifest">
+  <link rel="manifest" href="site.webmanifest?v=20261215a">
 
   <!-- Structured data: LocalBusiness / professional service -->
   <script type="application/ld+json">
@@ -59,7 +62,7 @@
     "name": "ViFight",
     "alternateName": "ヴィファイト",
     "description": "北海道の中標津町と札幌市を拠点に、ホームページ制作、システム・アプリ開発、SNS運用、生成AI研修を行っています。",
-    "slogan": "北海道から、「あったらいいな」をつくる",
+    "slogan": "サイトをつくる。裏側の仕事も、整える。",
     "url": "https://vifight.com/",
     "foundingDate": "2023-06",
     "image": "https://vifight.com/assets/images/representative.jpg",
@@ -198,23 +201,29 @@
   <a href="#views" class="skip-link">本文へスキップ</a>
   <header class="site-header" id="header">
     <div class="masthead">
-      <a href="#hero" class="wordmark nav-logo" aria-label="ViFight ホーム">ViFight</a>
+      <a href="#hero" class="wordmark nav-logo" aria-label="ViFight ホーム"><img src="assets/images/vifight.svg" width="1244" height="200" alt="ViFight"></a>
       <nav id="navigation" aria-label="メインメニュー">
+        <div class="service-menu">
+          <a href="#services">サービス</a>
+          <button class="service-toggle" aria-expanded="false" aria-controls="service-links" aria-label="サービスの一覧"></button>
+          <div id="service-links" hidden>
+            <a href="#service-web">ホームページ制作<span class="arrow" aria-hidden="true"></span></a>
+            <a href="#service-dev">システム・アプリ開発<span class="arrow" aria-hidden="true"></span></a>
+            <a href="#service-sns">SNS運用<span class="arrow" aria-hidden="true"></span></a>
+            <a href="#service-ai">生成AI研修<span class="arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
         <a href="#works">制作実績</a>
-        <a href="#services">事業内容</a>
-        <a href="#flow">ご依頼の流れ</a>
-        <a href="#about">私たちについて</a>
+        <a href="#voice">お客様の声</a>
+        <a href="#selected" lang="en">Journal</a>
+        <a href="#about">会社情報</a>
         <a href="#faq">よくある質問</a>
+        <a class="mobile-link" href="#flow">ご依頼の流れ</a>
+        <a class="mobile-link guide-link" href="#guide">サービス診断</a>
       </nav>
-      <a href="#contact" class="contact-link">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="5" width="20" height="14" rx="1.5"/>
-          <path d="m3 6 9 7 9-7"/>
-        </svg>
-        お問い合わせ
-      </a>
+      <a href="#contact" class="contact-link">お問い合わせ</a>
       <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="メニューを開く">
-        <span></span><span></span>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
@@ -222,98 +231,226 @@
   <main id="views" tabindex="-1">
     <div class="view is-active" id="view-home">
       <section id="hero" class="hero">
-        <picture>
-          <source media="(max-width: 600px)" srcset="assets/images/hero/biei-small.webp">
-          <img src="assets/images/hero/biei.webp" fetchpriority="high" alt="北海道・美瑛の雪原と山並み">
-        </picture>
-        <div class="container">
-          <h1>北海道から、<br><span class="idea">「あったらいいな」を</span>つくる。</h1>
-          <p>中標津と札幌を拠点に、<br class="phone-break">Web制作とシステム開発を手がけています。<br>SNSの運用やAI研修もご相談ください。</p>
-          <a class="hero-action" href="#selected">制作実績を見る<span class="arrow down" aria-hidden="true"></span></a>
+        <div class="blueprint">
+          <svg aria-hidden="true" viewBox="0 0 1244 200"><use href="assets/images/vifight.svg#letters"/></svg>
+          <img src="assets/images/vifight.svg" width="1244" height="200" fetchpriority="high" alt="ViFight">
         </div>
-        <a class="photo-credit" href="https://unsplash.com/photos/snowy-hills-and-distant-mountains-under-a-clear-sky--j_WKBICYo0" target="_blank" rel="noopener" aria-label="北海道美瑛町の写真　撮影 Yui Amari（Unsplashで開く）">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
-          </svg>
-          Biei, Hokkaido
-        </a>
+        <h1><span>サイトをつくる。</span><span>裏側の仕事も、整える。</span></h1>
+        <p>北海道の中標津と札幌を拠点に、<br class="wide-break">Webサイトの制作と業務システムの開発をしています。</p>
       </section>
 
-      <section class="home-block container" id="selected" tabindex="-1" aria-labelledby="selected-title">
-        <div class="home-heading">
-          <h2 id="selected-title">Works <span>制作実績</span></h2>
-          <a class="text-link" href="#works">すべての実績<span class="arrow" aria-hidden="true"></span></a>
+      <section class="journal rail" id="selected" tabindex="-1" aria-labelledby="selected-title">
+        <div class="journal-head">
+          <h2 id="selected-title" lang="en">The <b>ViFight</b> Journal.</h2>
+          <button type="button" class="playback" aria-label="自動送りを停止"></button>
         </div>
-        <div class="works-grid">
-          <button class="work-item" data-work-id="marukou" aria-haspopup="dialog">
+        <div class="track" tabindex="0" role="group" aria-label="制作の裏側を読む">
+          <button class="story" type="button" data-work-id="marukou" aria-haspopup="dialog">
+            <span class="issue" lang="en">CASE 01 / 2026</span>
             <span class="work-image"><img src="assets/images/portfolio/marukou.jpg" alt="" decoding="async"></span>
-            <span class="work-cat">コーポレートサイト</span>
-            <span class="work-title">丸幸木材店</span>
-            <span class="work-summary">旭川で創業70余年。道産の木材を扱う店の歴史と、木目の表情を伝えるサイトです。</span>
+            <span class="tag">コーポレートサイト</span>
+            <span class="story-title">丸幸木材店｜旭川で創業70余年。木目の表情と、道産材にこだわる店の歩みを一枚のページに。</span>
+            <span class="read">詳しく見る<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
           </button>
-          <button class="work-item" data-work-id="grit" aria-haspopup="dialog">
+          <button class="story" type="button" data-work-id="grit" aria-haspopup="dialog">
+            <span class="issue" lang="en">CASE 02 / 2026</span>
             <span class="work-image"><img src="assets/images/portfolio/grit.jpg" alt="" decoding="async"></span>
-            <span class="work-cat">オンラインストア</span>
-            <span class="work-title">Grit.</span>
-            <span class="work-summary">札幌・琴似の古着店。決済中の一点物を30分間取り置きし、注文の重複を防ぎます。</span>
+            <span class="tag">オンラインストア</span>
+            <span class="story-title">Grit.｜古着はどれも一点物。購入手続き中の30分間、商品を取り置く仕組みをつくりました。</span>
+            <span class="read">詳しく見る<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
           </button>
-          <button class="work-item" data-work-id="sunnyway-app" aria-haspopup="dialog">
-            <span class="work-image"><img src="assets/images/portfolio/sunnyway-app.jpg" alt="" decoding="async"></span>
-            <span class="work-cat">Webアプリ</span>
-            <span class="work-title">Sunnyway App</span>
-            <span class="work-summary">化粧品のPRに参加する人の募集から、投稿の確認や報酬の支払いまでを管理できます。</span>
+          <button class="story" type="button" data-work-id="sunnyway-app" aria-haspopup="dialog">
+            <span class="issue" lang="en">CASE 03 / 2026</span>
+            <span class="work-image"><img src="assets/images/portfolio/sunnyway-app.jpg" loading="lazy" alt="" decoding="async"></span>
+            <span class="tag">Webアプリ</span>
+            <span class="story-title">Sunnyway App｜韓国コスメのPRに参加する人の募集から、投稿の確認、報酬の支払いまでを一か所で。</span>
+            <span class="read">詳しく見る<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
           </button>
+          <button class="story" type="button" data-work-id="shogosan" aria-haspopup="dialog">
+            <span class="issue" lang="en">CASE 04 / 2026</span>
+            <span class="work-image"><img src="assets/images/portfolio/shogosan.jpg" loading="lazy" alt="" decoding="async"></span>
+            <span class="tag">ブランドサイト</span>
+            <span class="story-title">ES Beauty｜ネイルからピラティスまで。札幌の複合サロンが手がける8つのブランドを、ひとつのサイトに。</span>
+            <span class="read">詳しく見る<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+          </button>
+          <button class="story" type="button" data-work-id="carfax" aria-haspopup="dialog">
+            <span class="issue" lang="en">CASE 05 / 2026</span>
+            <span class="work-image"><img src="assets/images/portfolio/carfax.jpg" loading="lazy" alt="" decoding="async"></span>
+            <span class="tag">試作・Webアプリ</span>
+            <span class="story-title">クルマカルテ｜整備記録に、写真と日記を添えて。次の持ち主に愛車の歩みを伝えるサービスの試作です。</span>
+            <span class="read">詳しく見る<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+          </button>
+          <button class="story" type="button" data-work-id="yolo" aria-haspopup="dialog">
+            <span class="issue" lang="en">CASE 06 / 2026</span>
+            <span class="work-image"><img src="assets/images/portfolio/yolo.jpg" loading="lazy" alt="" decoding="async"></span>
+            <span class="tag">コーポレートサイト</span>
+            <span class="story-title">株式会社YOLO｜北海道各地のイベント会場を一覧と地図で紹介。会場を一度登録すると、両方に反映されます。</span>
+            <span class="read">詳しく見る<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+          </button>
+        </div>
+        <div class="rail-foot">
+          <div class="steps"><button type="button" class="prev" aria-label="前の事例"><span class="arrow back"></span></button><button type="button" class="next" aria-label="次の事例"><span class="arrow"></span></button></div>
+          <a class="cta" href="#works">制作実績一覧<span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
         </div>
       </section>
 
-      <section class="home-block offer">
-        <div class="container split">
-          <div>
-            <h2>Services <span>事業内容</span></h2>
-            <a class="text-link" href="#services">サービスと料金<span class="arrow" aria-hidden="true"></span></a>
+      <section class="origin">
+        <h2 class="display" lang="en" data-reveal>MADE IN<br>HOKKAIDO.</h2>
+        <div class="origin-body">
+          <div data-reveal>
+            <h3>北海道で、働く人のそばに。</h3>
+            <p>たとえば、お店のホームページをつくるとき。まず伺うのは、お客様からよくかかってくる電話のことです。</p>
+            <p>「今日は空いていますか」「駐車場はどこですか」。その答えがサイトを開いてすぐに見つかれば、お客様も安心です。お店の人は、目の前のお客様にもう少し時間を使えます。</p>
+            <a class="cta" href="#about">会社情報<span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
           </div>
-          <dl class="offer-list">
-            <div>
-              <dt>ホームページ制作</dt>
-              <dd>会社やお店のサイト、予約や買い物ができるページを制作します。公開後の更新もお任せください。</dd>
-            </div>
-            <div>
-              <dt>システム・アプリ開発</dt>
-              <dd>注文が入るたびに在庫表を手で書き換えていませんか。日々の手順を伺い、転記や集計を自動化する仕組みをつくります。</dd>
-            </div>
-            <div>
-              <dt>SNS運用</dt>
-              <dd>Instagramを中心に、投稿の企画や制作、運用をお手伝いします。投稿後は反応を見て、次に何を伝えるかを決めます。</dd>
-            </div>
-            <div>
-              <dt>生成AI研修</dt>
-              <dd>社内の仕事を題材に、Claudeなどの生成AIへの頼み方や、回答を確認する手順を一緒に練習します。</dd>
-            </div>
-          </dl>
+          <figure class="landscape" data-reveal>
+            <picture>
+              <source media="(max-width: 600px)" srcset="assets/images/hero/biei-small.webp">
+              <img src="assets/images/hero/biei.webp" width="2400" height="1280" loading="lazy" alt="北海道・美瑛の雪原と山並み">
+            </picture>
+            <figcaption><a href="https://unsplash.com/photos/snowy-hills-and-distant-mountains-under-a-clear-sky--j_WKBICYo0" target="_blank" rel="noopener">Biei, Hokkaido &nbsp; / &nbsp; Photo by Yui Amari ↗</a></figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="home-block container founder">
-        <img src="assets/images/representative.jpg" alt="ViFight代表の久保歩夢" width="659" height="659" loading="lazy">
+      <section class="method">
+        <h2 data-reveal>いつもの仕事で、困っていること。</h2>
+        <div class="voices" aria-hidden="true">
+          <p>商品の魅力を伝えたい。　ネットで注文を受けたい。　予約の電話を減らしたい。　新しいお客様に来てほしい。</p>
+          <p>投稿を続けたい。　スマホで更新したい。　よくある質問をまとめたい。　写真で店内を紹介したい。　初めての人も迷わないように。</p>
+          <p>自分で営業時間を変更したい。　請求書の宛名を毎回打つのが大変。　メールを見落としたくない。　メモから議事録をつくりたい。　社内で共有したい。</p>
+          <p>同じ情報を何度も打ちたくない。　在庫をすぐに知りたい。　見積書を早く出したい。</p>
+          <p>スタッフを募集したい。　お店で働く人の顔を見せたい。　応募者にすぐ連絡したい。　面接の日程を調整したい。　道順を載せたい。</p>
+        </div>
+        <div class="method-body" data-reveal>
+          <h3>注文が入るたびに、<br>同じ名前を、<br>何度も書いている。</h3>
+          <p>注文表から納品書へ。納品書から請求書へ。<br>一度の入力で、すべてに反映できたら。</p>
+          <p>誰が、どのタイミングで、どこに書き写しているのか。<br class="wide-break">普段の手順を伺って、手間を減らす方法を考えます。</p>
+          <a class="cta" href="#flow">ご依頼の流れ<span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
+        </div>
+      </section>
+
+      <section class="showcase rail" aria-labelledby="showcase-title">
+        <h2 id="showcase-title" class="display" lang="en" data-reveal>Selected Works.</h2>
+        <div class="track" tabindex="0" role="group" aria-label="制作したサイト・アプリ">
+          <button class="feature" type="button" data-work-id="kannakamuy" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/kannakamuy.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">KANNA KAMUY｜遺品整理・生前整理</span>
+          </button>
+          <button class="feature" type="button" data-work-id="sunnyway" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/sunnyway.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">株式会社Sunnyway｜韓国コスメPR</span>
+          </button>
+          <button class="feature" type="button" data-work-id="hoppo" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/hoppo.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">北方領土ステータス｜学習アプリ</span>
+          </button>
+          <button class="feature" type="button" data-work-id="hec" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/hec.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">海愛 -UMIAI-｜北海道産の海鮮EC</span>
+          </button>
+          <button class="feature" type="button" data-work-id="risaie" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/risaie.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">Risaie Connect｜不動産アプリ</span>
+          </button>
+          <button class="feature" type="button" data-work-id="hokkaido" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/hokkaido.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">ほっかいどう旅手帳｜AI旅程プランナー</span>
+          </button>
+          <button class="feature" type="button" data-work-id="swiply" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/swiply.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">SWIPLY｜求人マッチング</span>
+          </button>
+          <button class="feature" type="button" data-work-id="satukoi" aria-haspopup="dialog">
+            <span class="work-image"><img src="assets/images/portfolio/satukoi.jpg" alt="" decoding="async" loading="lazy"><span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+            <span class="feature-caption">サツコイ！｜札幌の恋活アプリ</span>
+          </button>
+        </div>
+        <div class="rail-foot">
+          <button type="button" class="playback" aria-label="自動送りを停止"></button>
+          <div class="steps"><button type="button" class="prev" aria-label="前の実績"><span class="arrow back"></span></button><button type="button" class="next" aria-label="次の実績"><span class="arrow"></span></button></div>
+          <a class="cta" href="#works">制作実績一覧を見る<span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
+        </div>
+      </section>
+
+      <section class="voice" id="voice" tabindex="-1">
+        <h2 data-reveal>お客様の声</h2>
+        <figure data-reveal>
+          <blockquote>問い合わせが月0件だったホームページが、リニューアル後は毎月10件以上の問い合わせが入るようになりました。こちらの想いをしっかりヒアリングしてくれて、「自分たちの言葉」で伝わるサイトに仕上げてくれました。</blockquote>
+          <figcaption>kunioffice 様</figcaption>
+        </figure>
+      </section>
+
+      <section class="offer">
+        <div class="offer-intro">
+          <h2 lang="en">What We Do.</h2>
+          <h3>お店の表も、<br><em>裏側も。</em></h3>
+          <p>ホームページやSNSでお客様に伝えること。<br>その日の注文を受け、商品を届けること。<br>両方をお手伝いしています。</p>
+          <nav class="service-map" aria-label="サービスを選ぶ">
+            <a href="#offer-web">ホームページ制作</a>
+            <a href="#offer-dev">システム・アプリ開発</a>
+            <a href="#offer-sns">SNS運用</a>
+            <a href="#offer-ai">生成AI研修</a>
+          </nav>
+        </div>
+        <div class="departments">
+          <article id="offer-web" tabindex="-1" data-reveal>
+            <a href="#service-web">
+              <span class="field"><span lang="en">01</span>ホームページ制作<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+              <h3>初めて来る人が、<br>迷わず予約できるように。</h3>
+              <p>お店のサイトやオンラインストアを制作します。お客様が知りたい料金や営業時間を、どこに載せるかから考えます。</p>
+              <span class="work-image"><img loading="lazy" decoding="async" src="assets/images/portfolio/grit.jpg" alt=""></span>
+            </a>
+          </article>
+          <article id="offer-dev" tabindex="-1" data-reveal>
+            <a href="#service-dev">
+              <span class="field"><span lang="en">02</span>システム・アプリ開発<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+              <h3>注文が入ったら、<br>在庫表にも自動で反映。</h3>
+              <p>何度も同じ情報を入力しているところはありませんか。注文の管理や見積書の作成など、今の仕事の手順に合わせて開発します。</p>
+              <span class="work-image"><img loading="lazy" decoding="async" src="assets/images/portfolio/sunnyway-app.jpg" alt=""></span>
+            </a>
+          </article>
+          <article id="offer-sns" tabindex="-1" data-reveal>
+            <a href="#service-sns">
+              <span class="field"><span lang="en">03</span>SNS運用<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+              <h3>お店の様子を、<br>来店前に知ってもらう。</h3>
+              <p>新しいメニューやスタッフの仕事風景など、Instagramを中心に投稿を企画・制作。反応を見ながら次に何を載せるかを決めます。</p>
+              <span class="work-image"><img loading="lazy" decoding="async" src="assets/images/works/restaurant-movie.jpg" alt=""></span>
+            </a>
+          </article>
+          <article id="offer-ai" tabindex="-1" data-reveal>
+            <a href="#service-ai">
+              <span class="field"><span lang="en">04</span>生成AI研修<span class="round" aria-hidden="true"><span class="arrow"></span></span></span>
+              <h3>明日の会議で使う資料を、<br>研修でつくる。</h3>
+              <p>会議メモを議事録にまとめる。お客様へのメールを下書きする。実際の業務を題材に、Claudeなどへの頼み方と回答の確かめ方を練習します。</p>
+              <span class="work-image"><img loading="lazy" decoding="async" src="assets/images/works/portal-job.jpg" alt=""></span>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section class="guide-band" id="guide" tabindex="-1">
+        <h2 data-reveal>どこから手をつけよう？</h2>
+        <p>2つの質問に答えると、ご相談に合うサービスがわかります。</p>
+        <button type="button" class="cta" data-guide aria-haspopup="dialog">自分に合うサービスを探す<span class="round" aria-hidden="true"><span class="arrow"></span></span></button>
+      </section>
+
+      <section class="more">
+        <a href="#flow">Process.<span>ご依頼の流れ</span><span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
+        <a href="#faq">FAQ.<span>よくある質問</span><span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
+      </section>
+      <section class="invitation">
+        <h2 class="display" lang="en" data-reveal>Let’s talk.</h2>
         <div>
-          <h2>About <span>私たちについて</span></h2>
-          <p>はじめまして。ViFight代表の久保歩夢です。</p>
-          <p>「この作業、もう少し楽にできないかな」「お店のことをもっと知ってもらいたい」。ご相談は、そんな一言からで大丈夫です。いつもどんなふうに仕事をしているのか、ぜひ聞かせてください。</p>
-          <a class="text-link" href="#about">代表メッセージと会社概要<span class="arrow" aria-hidden="true"></span></a>
+          <a class="cta" href="#contact">制作・開発について相談する<span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
+          <p>初回相談・お見積もりは無料です。2営業日以内に返信します。</p>
         </div>
       </section>
-
-      <section class="home-block invitation">
-        <div class="container">
-          <div>
-            <h2>Contact <span>お問い合わせ</span></h2>
-            <p>初回のご相談とお見積もりは無料です。<br>お問い合わせには2営業日以内に返信します。</p>
-          </div>
-          <a class="hero-action" href="#contact">相談する<span class="arrow" aria-hidden="true"></span></a>
-        </div>
-      </section>
+      <button type="button" class="guide-float" data-guide aria-haspopup="dialog">
+        <b lang="en">START<br>HERE.</b>
+        <span>あなたの仕事に合う<br>サービスを探す。</span>
+        <small>2問でかんたん診断<span class="arrow" aria-hidden="true"></span></small>
+      </button>
     </div><!-- /view-home -->
-
 
   <!-- ========== ABOUT ========== -->
   <div class="view" id="view-about">
@@ -373,7 +510,7 @@
         <p class="section-lead">ホームページとInstagramでの開店告知など、複数のサービスを組み合わせてご依頼いただけます。</p>
       </div>
       <div class="services-list">
-        <div class="service-item">
+        <div class="service-item" tabindex="-1" id="service-web">
           <div class="service-item-inner">
             <div class="service-num">01</div>
             <div class="service-content">
@@ -388,7 +525,7 @@
             </div>
           </div>
         </div>
-        <div class="service-item">
+        <div class="service-item" tabindex="-1" id="service-dev">
           <div class="service-item-inner">
             <div class="service-num">02</div>
             <div class="service-content">
@@ -405,7 +542,7 @@
             </div>
           </div>
         </div>
-        <div class="service-item">
+        <div class="service-item" tabindex="-1" id="service-sns">
           <div class="service-item-inner">
             <div class="service-num">03</div>
             <div class="service-content">
@@ -422,7 +559,7 @@
             </div>
           </div>
         </div>
-        <div class="service-item">
+        <div class="service-item" tabindex="-1" id="service-ai">
           <div class="service-item-inner">
             <div class="service-num">04</div>
             <div class="service-content">
@@ -944,33 +1081,45 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <a class="wordmark" href="#hero">ViFight</a>
-          <p>北海道 中標津町・札幌市</p>
-          <a href="mailto:ayumu.k@vifight.com">ayumu.k@vifight.com</a>
-        </div>
-        <nav class="footer-links" aria-label="サイト案内">
-          <a href="#works">制作実績</a>
-          <a href="#services">事業内容</a>
+    <div class="directory">
+      <div class="directory-links">
+        <nav aria-label="提供サービス">
+          <h2 lang="en">SERVICES</h2>
+          <a href="#service-web">ホームページ制作</a>
+          <a href="#service-dev">システム・アプリ開発</a>
+          <a href="#service-sns">SNS運用</a>
+          <a href="#service-ai">生成AI研修</a>
           <a href="#flow">ご依頼の流れ</a>
-          <a href="#about">私たちについて</a>
+        </nav>
+        <nav aria-label="サイト案内">
+          <h2 lang="en">VIFIGHT</h2>
+          <a href="#about">会社情報</a>
+          <a href="#works">制作実績</a>
+          <a href="#voice">お客様の声</a>
+          <a href="#selected">Journal</a>
           <a href="#faq">よくある質問</a>
-          <a href="#contact">お問い合わせ</a>
           <a href="portfolio.html">分野別の事例</a>
           <a href="works.html">実績ギャラリー</a>
         </nav>
-        <a class="to-top" href="#views" aria-label="ページの先頭へ"><span class="arrow up" aria-hidden="true"></span></a>
+        <div>
+          <h2 lang="en">CONTACT</h2>
+          <p>ViFight（ヴィファイト）<br>北海道 中標津町・札幌市</p>
+          <a href="mailto:ayumu.k@vifight.com">ayumu.k@vifight.com</a>
+          <a href="#contact">お問い合わせ →</a>
+          <a href="https://www.instagram.com/a._.k227" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://line.me/ti/p/IrKoxdYw0F" target="_blank" rel="noopener">LINE ↗</a>
+        </div>
       </div>
-      <div class="footer-bottom">
-        <small>&copy; 2023–2026 ViFight</small>
-        <nav aria-label="規約とポリシー">
-          <a href="privacy.html">プライバシーポリシー</a>
-          <a href="tokushoho.html">特定商取引法に基づく表記</a>
-          <a href="refund.html">返金・キャンセルポリシー</a>
-        </nav>
-      </div>
+      <a class="footer-logo" href="#hero" aria-label="ViFight ホーム"><img src="assets/images/vifight.svg" width="1244" height="200" loading="lazy" alt="ViFight"></a>
+    </div>
+    <div class="footer-bottom">
+      <small>&copy; 2023–2026 ViFight</small>
+      <nav aria-label="規約とポリシー">
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="tokushoho.html">特定商取引法に基づく表記</a>
+        <a href="refund.html">返金・キャンセルポリシー</a>
+      </nav>
+      <a class="to-top" href="#views" aria-label="ページの先頭へ">BACK TO TOP<span class="arrow up" aria-hidden="true"></span></a>
     </div>
   </footer>
 

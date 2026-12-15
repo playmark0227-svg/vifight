@@ -8,8 +8,26 @@ const home = document.getElementById('view-home');
 const workModal = document.getElementById('work-modal');
 const defaultTitle = document.title;
 
-// Hash links have working destinations even when scripts are disabled.
+const serviceToggle = document.querySelector('.service-toggle');
+const serviceLinks = document.getElementById('service-links');
+const serviceMenu = serviceToggle.parentElement;
+const floatingGuide = document.querySelector('.guide-float');
+const hero = document.getElementById('hero');
+
+function setServices(open) {
+  serviceToggle.setAttribute('aria-expanded', String(open));
+  serviceLinks.hidden = !open;
+}
+serviceToggle.addEventListener('click', () => setServices(serviceLinks.hidden));
+serviceMenu.addEventListener('focusout', event => {
+  if (event.relatedTarget && !serviceMenu.contains(event.relatedTarget)) setServices(false);
+});
+document.addEventListener('click', event => {
+  if (!serviceMenu.contains(event.target)) setServices(false);
+});
+
 function setMenu(open) {
+  setServices(false);
   if (header.classList.contains('open') === open) return;
   header.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
@@ -19,7 +37,11 @@ function setMenu(open) {
 
 toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && header.classList.contains('open')) {
+  if (event.key !== 'Escape') return;
+  if (!serviceLinks.hidden) {
+    setServices(false);
+    serviceToggle.focus();
+  } else if (header.classList.contains('open')) {
     setMenu(false);
     toggle.focus();
   }
@@ -33,12 +55,16 @@ header.addEventListener('focusout', event => {
 window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
 
 function updateHeader() {
-  header.classList.toggle('over-photo', home.classList.contains('is-active') && window.scrollY < 32);
+  if (!home.classList.contains('is-active')) return;
+  const bottom = hero.getBoundingClientRect().bottom;
+  floatingGuide.classList.toggle('compact', window.scrollY > 100 || window.innerHeight < 610);
+  floatingGuide.hidden = bottom < Math.min(hero.offsetHeight * .77, window.innerHeight * .67);
 }
 
 function showPage(hash, initial = false) {
   setMenu(false);
   if (workModal.open) workModal.close();
+  document.querySelector('#consult-guide[open]')?.close();
   const target = document.getElementById(hash.slice(1));
   const page = target?.closest('.view') || home;
   for (const view of views.children) {
@@ -50,7 +76,7 @@ function showPage(hash, initial = false) {
   }
   document.title = page === home ? defaultTitle : page.querySelector('h2 span').textContent + '｜ViFight';
   if (!initial) views.focus({ preventScroll: true });
-  if (target?.id === 'selected') {
+  if (target?.matches('[tabindex="-1"]') && target.closest('.view')) {
     target.scrollIntoView();
     target.focus({ preventScroll: true });
   } else if (!initial || page !== home) {
@@ -77,6 +103,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 window.addEventListener('popstate', () => showPage(location.hash));
 window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
 showPage(location.hash, true);
 
 const questions = document.querySelectorAll('.faq-question');
@@ -493,4 +520,116 @@ workModal.addEventListener('close', () => {
       if (taps >= 5) { taps = 0; trigger(); }
     });
   }
+})();
+
+// The two project rails use native scrolling, including touch and keyboard.
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const rail of document.querySelectorAll('.rail')) {
+    const track = rail.querySelector('.track');
+    const control = rail.querySelector('.playback');
+    let timer;
+    let onScreen = false;
+    let paused = motion.matches;
+    let hovering = false;
+
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || hovering || !onScreen || document.hidden ||
+          track.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
+      timer = setTimeout(() => move(1), 5600);
+    }
+    function move(direction) {
+      const max = track.scrollWidth - track.clientWidth;
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      const x = track.scrollLeft;
+      let left = x + step * direction;
+      if (direction === 1 && x >= max - 2) left = 0;
+      if (direction === -1 && x <= 2) left = max;
+      track.scrollTo({ left, behavior: motion.matches ? 'auto' : 'smooth' });
+      schedule();
+    }
+    function setPaused(value) {
+      paused = value;
+      control.classList.toggle('paused', paused);
+      control.setAttribute('aria-label', paused ? '自動送りを再生' : '自動送りを停止');
+      schedule();
+    }
+    control.addEventListener('click', () => setPaused(!paused));
+    rail.querySelector('.prev').addEventListener('click', () => move(-1));
+    rail.querySelector('.next').addEventListener('click', () => move(1));
+    track.addEventListener('pointerenter', event => {
+      hovering = event.pointerType === 'mouse';
+      schedule();
+    });
+    track.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    track.addEventListener('focusin', schedule);
+    track.addEventListener('focusout', () => queueMicrotask(schedule));
+    track.addEventListener('scroll', schedule, { passive: true });
+    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('close', schedule, true);
+    motion.addEventListener('change', () => setPaused(motion.matches));
+    setPaused(paused);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule();
+    }).observe(track);
+  }
+
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const node = entry.target;
+      if (node.id === 'selected-title') {
+        // Keep an intact accessible name while the title appears letter by letter.
+        node.setAttribute('aria-label', node.textContent);
+        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+        const parts = [];
+        while (walker.nextNode()) parts.push(walker.currentNode);
+        let delay = 0;
+        for (const part of parts) {
+          part.replaceWith(...[...part.textContent].map(letter => {
+            const span = document.createElement('span');
+            span.textContent = letter;
+            span.style.animationDelay = (delay++ * 36) + 'ms';
+            span.setAttribute('aria-hidden', 'true');
+            return span;
+          }));
+        }
+      } else {
+        node.classList.add('arriving');
+      }
+      reveal.unobserve(node);
+    }
+  });
+  document.querySelectorAll('[data-reveal], #selected-title').forEach(el => reveal.observe(el));
+
+  const strips = document.querySelector('.voices');
+  const lines = [...strips.children];
+  const distances = [16, -24, 11, -18, 26];
+  function positionLines() {
+    const y = strips.getBoundingClientRect();
+    const progress = (innerHeight - y.top) / (innerHeight + y.height) - .5;
+    lines.forEach((el, i) => {
+      el.style.transform = motion.matches ? '' : 'translateX(' + (progress * distances[i]) + 'vw)';
+    });
+  }
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      positionLines();
+      window.addEventListener('scroll', positionLines, { passive: true });
+    } else {
+      window.removeEventListener('scroll', positionLines);
+    }
+  }).observe(strips);
+
+  const diagram = [...document.querySelectorAll('.service-map a')];
+  function highlight(id) {
+    for (const link of diagram) link.classList.toggle('current', link.hash === '#' + id);
+  }
+  highlight('offer-web');
+  const activeService = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) highlight(entry.target.id);
+  }, { rootMargin: '-25% 0px -58% 0px' });
+  document.querySelectorAll('.departments article').forEach(el => activeService.observe(el));
 })();

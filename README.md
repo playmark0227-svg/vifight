@@ -1,12 +1,14 @@
 # ViFight 公式サイト
 
-北海道 中標津・札幌の広告クリエイティブエージェンシー **ViFight** の公式サイトです。
+北海道 中標津・札幌を拠点にWeb制作・システム開発を手がける **ViFight** の公式サイトです。
 GitHub Pages + カスタムドメイン（ https://vifight.com/ ）で公開しています。
 
 ## 構成
 
 ```
-index.html        メインのSPA（タブ切り替え型ワンページ）
+index.html        トップページとハッシュで切り替える各詳細ページ
+portfolio.html    分野別の制作事例
+works.html        制作実績ギャラリー
 privacy.html      プライバシーポリシー
 tokushoho.html    特定商取引法に基づく表記
 refund.html       返金・キャンセルポリシー
@@ -16,14 +18,18 @@ robots.txt        クローラー設定
 site.webmanifest  Webアプリマニフェスト
 CNAME             カスタムドメイン設定（vifight.com）
 assets/
-  css/style.css   全スタイル（デザイントークンは :root に定義）
-  js/main.js      全スクリプト（フレームワーク不使用の Vanilla JS）
-  images/         写真素材（hero / works / 代表写真）
+  css/site.css          トップ・共通表示・実績・会社情報
+  css/details.css       サービス・ご依頼の流れ・FAQ・お問い合わせ
+  css/gallery-theme.css 分野別の事例と実績ギャラリーの共通スタイル
+  css/legal.css         規約と404
+  js/main.js            画面切替・実績・フォーム・スクロール演出
+  js/guide.js           相談診断（スタイルは css/guide.css）
+  images/               ロゴ（vifight.svg、vifight-grid.svg）、写真、実績、シェア画像
 ```
 
 ## 編集時のルール
 
-- **キャッシュバージョン**: `style.css` / `main.js` を変更したら、全HTMLの
+- **キャッシュバージョン**: CSS / JavaScript を変更したら、読み込むHTMLの
   `?v=YYYYMMDDx` クエリを新しい値に更新してください（例: `?v=20260703b`）。
   これを忘れると訪問者に古いファイルが配信され続けます。
 - **アニメーションの方針**: 追加する動きは transform / opacity のみ
@@ -31,7 +37,8 @@ assets/
   作らず、IntersectionObserver で画面外では停止させる。
   `prefers-reduced-motion` のユーザーには `@media` ブロックで無効化する。
 - **タブ構成**: `index.html` 内の `.view` が1タブ。ハッシュ（`#about` 等）で
-  ルーティングし、`main.js` の TAB ROUTER が切り替えを担当。
+  ルーティングし、`main.js` の `showPage` が切り替えを担当。
+  画面内の特定項目に移動するリンクは対象に `id` と `tabindex="-1"` を設定。
 
 ## お問い合わせフォーム
 

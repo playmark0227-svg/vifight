@@ -6,23 +6,22 @@
   <title>制作事例｜Webサイト・アプリ・業務システム｜ViFight</title>
   <meta name="description" content="札幌・中標津町のViFightが手がけた制作事例です。古着店のオンラインストアや求人アプリなど、使う人に合わせて工夫した点と主な機能、使用技術を紹介します。">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#112535">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://vifight.com/portfolio.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23112535'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff702b'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='600' fill='%2319191f' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ViFight">
   <meta property="og:title" content="制作事例｜Webサイト・アプリ・業務システム｜ViFight">
   <meta property="og:description" content="古着店のオンラインストアや求人アプリなど、使う人に合わせて工夫した点と主な機能、使用技術を紹介します。">
   <meta property="og:url" content="https://vifight.com/portfolio.html">
-  <meta property="og:image" content="https://vifight.com/assets/images/hero/biei-share.jpg">
+  <meta property="og:image" content="https://vifight.com/assets/images/hero/vifight-share.jpg">
 
   <link rel="stylesheet" href="assets/css/portfolio.css?v=20261214a">
+  <link rel="stylesheet" href="assets/css/gallery-theme.css?v=20261215a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" onload="this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
 
   <script type="application/ld+json">
   {
@@ -37,38 +36,44 @@
 </head>
 <body class="pf-page">
 
-  <header class="pf-header">
-    <a href="index.html" class="pf-logo">ViFight</a>
-    <nav class="pf-nav">
-      <a href="works.html" class="pf-nav-hide">実績ギャラリー</a>
-      <a href="index.html#services" class="pf-nav-hide">サービス</a>
-      <a href="index.html#contact" class="pf-nav-cta">お問い合わせ</a>
+  <header class="gallery-header">
+    <a href="index.html" class="gallery-logo" aria-label="ViFight ホーム">
+      <img src="assets/images/vifight.svg" alt="ViFight" width="170" height="27">
+    </a>
+    <nav aria-label="メインメニュー">
+      <a class="gallery-home" href="index.html" aria-label="ホームに戻る">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        <span>ホームに戻る</span>
+      </a>
+      <a href="index.html#services">サービス</a>
+      <a href="works.html">実績ギャラリー</a>
+      <a class="gallery-contact" href="index.html#contact">お問い合わせ</a>
     </nav>
   </header>
 
   <main>
-    <section class="pf-hero">
-      <p class="pf-eyebrow">Portfolio</p>
-      <h1 class="pf-title">制作事例</h1>
-      <p class="pf-lead">
-        古着店のオンラインストアや求人アプリなど、<span id="pf-count">19</span>件の事例を紹介します。各事例を開くと、設計の工夫や主な機能、使用技術をご覧いただけます。
-      </p>
+    <section class="gallery-hero">
+      <p lang="en">Portfolio<span>.</span></p>
+      <div>
+        <h1>制作事例</h1>
+        <p>古着店のオンラインストアや求人アプリなど、<span id="pf-count">19</span>件を掲載しています。事例を開くと、設計の工夫や主な機能、使用技術をご覧いただけます。</p>
+      </div>
     </section>
 
-    <div class="pf-filter" id="pf-filter" aria-label="カテゴリで絞り込み"></div>
+    <div class="pf-filter" id="pf-filter" role="group" aria-label="カテゴリで絞り込み"></div>
 
     <section class="pf-grid" id="pf-grid" aria-label="制作事例一覧"></section>
 
-    <section class="pf-cta">
+    <section class="gallery-cta">
       <h2>制作のご相談</h2>
       <p>気になる事例があれば、名前や使ってみたい機能をお知らせください。初回のご相談とお見積もりは無料です。2営業日以内に返信します。</p>
-      <a href="index.html#contact" class="pf-cta-btn">無料で相談する <span aria-hidden="true">→</span></a>
+      <a href="index.html#contact" class="gallery-contact">無料で相談する <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
-  <footer class="pf-footer">
+  <footer class="gallery-footer">
     <p>&copy; 2023–2026 ViFight. All Rights Reserved.</p>
-    <nav class="pf-footer-nav">
+    <nav aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
       <a href="works.html">実績ギャラリー</a>
       <a href="index.html#services">サービス</a>
