@@ -31,9 +31,10 @@
   <meta name="twitter:description" content="北海道の中標津町と札幌市を拠点に、ホームページ制作、システム・アプリ開発、SNS運用、生成AI研修を行っています。制作実績や料金、ご依頼の流れをご覧いただけます。初回相談とお見積もりは無料です。">
   <meta name="twitter:image" content="https://vifight.com/assets/images/hero/vifight-share.jpg">
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261215a">
-  <link rel="stylesheet" href="assets/css/details.css?v=20261215a">
-  <link rel="stylesheet" href="assets/css/guide.css?v=20261215a">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261217a">
+  <link rel="stylesheet" href="assets/css/details.css?v=20261217a">
+  <link rel="stylesheet" href="assets/css/guide.css?v=20261217a">
+  <link rel="stylesheet" href="assets/css/motion.css?v=20261217a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
@@ -46,9 +47,9 @@
       .masthead { height: auto; padding-block: 1em; flex-wrap: wrap; }
     </style>
   </noscript>
-  <script src="assets/js/main.js?v=20261215a" defer></script>
-
-  <script src="assets/js/guide.js?v=20261215a" defer></script>
+  <script src="assets/js/main.js?v=20261217a" defer></script>
+  <script src="assets/js/guide.js?v=20261217a" defer></script>
+  <script src="assets/js/motion.js?v=20261217a" defer></script>
 
   <!-- Web app manifest -->
   <link rel="manifest" href="site.webmanifest?v=20261215a">
@@ -201,7 +202,7 @@
   <a href="#views" class="skip-link">本文へスキップ</a>
   <header class="site-header" id="header">
     <div class="masthead">
-      <a href="#hero" class="wordmark nav-logo" aria-label="ViFight ホーム"><img src="assets/images/vifight.svg" width="1244" height="200" alt="ViFight"></a>
+      <a href="#hero" class="wordmark nav-logo" aria-label="ViFight ホーム"><img src="assets/images/vifight.svg?v=20261217a" width="1244" height="200" alt="ViFight"></a>
       <nav id="navigation" aria-label="メインメニュー">
         <div class="service-menu">
           <a href="#services">サービス</a>
@@ -231,9 +232,27 @@
   <main id="views" tabindex="-1">
     <div class="view is-active" id="view-home">
       <section id="hero" class="hero">
-        <div class="blueprint">
-          <svg aria-hidden="true" viewBox="0 0 1244 200"><use href="assets/images/vifight.svg#letters"/></svg>
-          <img src="assets/images/vifight.svg" width="1244" height="200" fetchpriority="high" alt="ViFight">
+        <div class="blueprint drawing">
+          <svg class="assembly" aria-hidden="true" viewBox="0 0 1244 200">
+            <use class="outline" href="assets/images/vifight.svg?v=20261217a#letters"/>
+            <g class="glyphs">
+              <use href="assets/images/vifight.svg?v=20261217a#ink-v" style="--order: 0"/>
+              <use href="assets/images/vifight.svg?v=20261217a#ink-i1" style="--order: 1"/>
+              <use href="assets/images/vifight.svg?v=20261217a#ink-f" style="--order: 2"/>
+              <use href="assets/images/vifight.svg?v=20261217a#ink-i2" style="--order: 3"/>
+              <use href="assets/images/vifight.svg?v=20261217a#ink-g" style="--order: 4"/>
+              <use href="assets/images/vifight.svg?v=20261217a#ink-h" style="--order: 5"/>
+              <use href="assets/images/vifight.svg?v=20261217a#ink-t" style="--order: 6"/>
+              <use href="assets/images/vifight.svg?v=20261217a#ink-dot" style="--order: 7"/>
+            </g>
+            <g class="ruler" stroke="#ff702b" fill="none">
+              <path d="M0 -37V237M-8 4H8M-8 196H8" stroke-width="1.3"/>
+              <circle cy="4" r="4" fill="#ff702b"/>
+              <circle cy="196" r="4" fill="#ff702b"/>
+            </g>
+            <circle class="imprint" cx="1225" cy="178" r="19" fill="none" stroke="#ff702b" stroke-width="2"/>
+          </svg>
+          <img src="assets/images/vifight.svg?v=20261217a" width="1244" height="200" fetchpriority="high" alt="ViFight">
         </div>
         <h1><span>サイトをつくる。</span><span>裏側の仕事も、整える。</span></h1>
         <p>北海道の中標津と札幌を拠点に、<br class="wide-break">Webサイトの制作と業務システムの開発をしています。</p>
@@ -295,7 +314,7 @@
       </section>
 
       <section class="origin">
-        <h2 class="display" lang="en" data-reveal>MADE IN<br>HOKKAIDO.</h2>
+        <h2 class="display" lang="en" data-reveal><span>MADE IN</span> <span>HOKKAIDO.</span></h2>
         <div class="origin-body">
           <div data-reveal>
             <h3>北海道で、働く人のそばに。</h3>
@@ -323,7 +342,7 @@
           <p>スタッフを募集したい。　お店で働く人の顔を見せたい。　応募者にすぐ連絡したい。　面接の日程を調整したい。　道順を載せたい。</p>
         </div>
         <div class="method-body" data-reveal>
-          <h3>注文が入るたびに、<br>同じ名前を、<br>何度も書いている。</h3>
+          <h3><span>注文が入るたびに、</span><span>同じ名前を、</span><span>何度も書いている。</span></h3>
           <p>注文表から納品書へ。納品書から請求書へ。<br>一度の入力で、すべてに反映できたら。</p>
           <p>誰が、どのタイミングで、どこに書き写しているのか。<br class="wide-break">普段の手順を伺って、手間を減らす方法を考えます。</p>
           <a class="cta" href="#flow">ご依頼の流れ<span class="round" aria-hidden="true"><span class="arrow"></span></span></a>
@@ -1110,7 +1129,7 @@
           <a href="https://line.me/ti/p/IrKoxdYw0F" target="_blank" rel="noopener">LINE ↗</a>
         </div>
       </div>
-      <a class="footer-logo" href="#hero" aria-label="ViFight ホーム"><img src="assets/images/vifight.svg" width="1244" height="200" loading="lazy" alt="ViFight"></a>
+      <a class="footer-logo" href="#hero" aria-label="ViFight ホーム"><img src="assets/images/vifight.svg?v=20261217a" width="1244" height="200" loading="lazy" alt="ViFight"></a>
     </div>
     <div class="footer-bottom">
       <small>&copy; 2023–2026 ViFight</small>

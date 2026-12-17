@@ -1,5 +1,6 @@
 /* Shared presentation for the two public galleries. */
 :root {
+  --gallery-ease: cubic-bezier(.2,.74,.22,1);
   --ink: #19191f;
   --accent: #ff702b;
   --paper: #f3f2ef;
@@ -98,7 +99,7 @@ body.works-page ::selection {
   padding: 13px 22px;
   font-weight: 900;
   border-radius: 9px;
-  transition: background-color .18s;
+  transition: transform .22s var(--gallery-ease);
 }
 
 .gallery-contact:hover { background: #ff8a52; }
@@ -217,7 +218,7 @@ body .wk-filter .wf-chip.is-active {
 .work-tile img {
   aspect-ratio: 4/3;
   height: auto;
-  transition: opacity .2s;
+  transition: opacity .22s, transform .45s var(--gallery-ease);
 }
 
 .work-tile:hover img {
@@ -259,7 +260,7 @@ body .wk-filter .wf-chip.is-active {
   font-weight: 700;
   line-height: 1;
   background: var(--accent);
-  transition: background-color .18s, color .18s;
+  transition: transform .4s var(--gallery-ease);
 }
 
 .work-tile:hover .work-tile-title::after,
@@ -416,9 +417,86 @@ body.pf-page a.pf-m-btn:hover {
   .gallery-footer nav { gap: 0 18px; }
 }
 
+/* Keep the buttons in place while their images and captions arrive. */
+@keyframes gallery-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes gallery-settle {
+  from { opacity: .15; transform: scale(.94); }
+}
+@keyframes gallery-dot {
+  0%   { opacity: 0; transform: translateY(-.38em) scale(.4); }
+  52%  { opacity: 1; transform: translateY(0) scale(1.2,.88); }
+  75%  { transform: translateY(-.06em); }
+  100% { transform: none; }
+}
+@keyframes gallery-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-hero > p,
+  .gallery-hero h1,
+  .gallery-hero div p,
+  .gallery-cta.gallery-entered > * {
+    animation: gallery-rise .56s var(--gallery-ease) backwards;
+  }
+  .gallery-hero h1,
+  .gallery-cta.gallery-entered p { animation-delay: .08s; }
+  .gallery-hero div p,
+  .gallery-cta.gallery-entered a { animation-delay: .15s; }
+  .gallery-hero > p span {
+    display: inline-block;
+    transform-origin: center 83%;
+    animation: gallery-dot .6s .17s var(--gallery-ease) backwards;
+  }
+
+  :is(.pf-chip,.wf-chip).is-active::before {
+    animation: gallery-dot .39s var(--gallery-ease) backwards;
+  }
+  :is(.pf-chip,.wf-chip)::before,
+  .gallery-home svg, .gallery-contact span,
+  .pf-modal-close svg, .wk-lb-close svg, .wk-lb-arrow svg {
+    transition: transform .3s var(--gallery-ease);
+  }
+
+  /* portfolio.js already observes each .pf-reveal and sets .is-in. */
+  .pf-card.pf-reveal {
+    transform: none;
+    transition: opacity .38s var(--gallery-ease);
+  }
+  .pf-card.pf-reveal:focus-visible { opacity: 1; transition: none; }
+  .pf-card.is-in .pf-thumb,
+  .work-tile.gallery-entered img {
+    animation: gallery-settle .5s var(--gallery-ease) var(--delay, 0ms) backwards;
+  }
+  .pf-card.is-in .pf-body,
+  .work-tile.gallery-entered .work-tile-overlay {
+    animation: gallery-rise .45s var(--gallery-ease) calc(var(--delay, 0ms) + 64ms) backwards;
+  }
+  .pf-card:focus-visible :is(.pf-thumb,.pf-body),
+  .work-tile:focus-visible :is(img,.work-tile-overlay) { animation: none; }
+
+  .pf-modal.open .pf-modal-backdrop,
+  .wk-lightbox.open .wk-lb-backdrop { animation: gallery-fade .22s ease-out; }
+  .pf-modal.open .pf-m-body,
+  .wk-lightbox.open .wk-lb-cap { animation: gallery-rise .42s .08s var(--gallery-ease) backwards; }
+  .pf-m-hero-img { animation: gallery-settle .46s var(--gallery-ease); }
+  .gallery-contact:active,
+  .gallery-home:active { transform: scale(.97); }
+  :is(.pf-card,.work-tile):active :is(.pf-name,.work-tile-title)::after { transform: scale(.83); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.pf-chip,.wf-chip):hover::before { transform: scale(1.35); }
+  :is(.pf-card,.work-tile):hover :is(.pf-name,.work-tile-title)::after { transform: rotate(90deg); }
+  .work-tile:hover img { transform: scale(.975); }
+  .gallery-contact:hover span, .wk-lb-next:hover svg { transform: translateX(4px); }
+  .gallery-home:hover svg, .wk-lb-prev:hover svg { transform: translateX(-4px); }
+  :is(.pf-modal-close,.wk-lb-close):hover svg { transform: rotate(90deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .work-tile img,
-  .gallery-contact,
-  .work-tile-title::after { transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pf-card:hover .pf-thumb-img,
+  body.pf-page a.pf-m-btn:hover { transform: none; }
 }

@@ -19,10 +19,13 @@ site.webmanifest  Webアプリマニフェスト
 CNAME             カスタムドメイン設定（vifight.com）
 assets/
   css/site.css          トップ・共通表示・実績・会社情報
+  css/motion.css        ロゴの組み立て・見出し・メニュー・ボタンなどのアニメーション
   css/details.css       サービス・ご依頼の流れ・FAQ・お問い合わせ
   css/gallery-theme.css 分野別の事例と実績ギャラリーの共通スタイル
   css/legal.css         規約と404
   js/main.js            画面切替・実績・フォーム・スクロール演出
+  js/motion.js          ロゴ再生・画面内での登場・スクロール連動
+  js/gallery-motion.js  制作事例と実績ギャラリーの表示演出
   js/guide.js           相談診断（スタイルは css/guide.css）
   images/               ロゴ（vifight.svg、vifight-grid.svg）、写真、実績、シェア画像
 ```

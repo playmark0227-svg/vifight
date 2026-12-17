@@ -97,9 +97,40 @@
   const reason = dialog.querySelector('.consult-guide-reason');
   const back = dialog.querySelector('.consult-guide-back');
   const consult = dialog.querySelector('.consult-guide-contact');
+  const actions = dialog.querySelector('.consult-guide-actions');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const animations = [];
   let opener = null;
   let service = null;
   let answer = null;
+
+  function cancelMotion() {
+    animations.forEach(animation => animation.cancel());
+    animations.length = 0;
+  }
+  reducedMotion.addEventListener('change', cancelMotion);
+
+  function enterStep(previousTop, returning) {
+    if (reducedMotion.matches || !dialog.animate) return;
+    const easing = 'cubic-bezier(.18,.74,.25,1)';
+    const opening = previousTop === null;
+    // A shorter question recentres the dialog. Keep its top edge moving smoothly.
+    const offset = opening ? 0 : previousTop - dialog.getBoundingClientRect().top;
+    const start = opening
+      ? { transform: 'translateY(16px) scale(.975)', opacity: 0 }
+      : { transform: 'translateY(' + offset + 'px)', opacity: 1 };
+    animations.push(dialog.animate([start, { transform: 'none', opacity: 1 }], {
+      duration: opening ? 300 : 225, easing
+    }));
+    const items = answer ? [heading, reason, actions] : [step, heading, ...choices.children];
+    const shift = opening || answer ? 'translateY(10px)' : 'translateX(' + (returning ? -12 : 12) + 'px)';
+    items.forEach((item, index) => {
+      animations.push(item.animate([
+        { opacity: 0, transform: shift },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 235, delay: index * 30, easing, fill: 'backwards' }));
+    });
+  }
 
   function choiceButton(label, choose) {
     const button = document.createElement('button');
@@ -110,7 +141,9 @@
     return button;
   }
 
-  function render() {
+  function render(returning = false) {
+    const previousTop = dialog.open ? dialog.getBoundingClientRect().top : null;
+    cancelMotion();
     step.hidden = Boolean(answer);
     step.firstElementChild.textContent = service ? '2 / 2' : '1 / 2';
     heading.textContent = answer ? service.name : service?.question ?? '今、やりたいことは？';
@@ -132,8 +165,10 @@
       })));
     }
 
+    if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
-    if (dialog.open) heading.focus({ preventScroll: true });
+    heading.focus({ preventScroll: true });
+    enterStep(previousTop, returning);
   }
 
   for (const trigger of triggers) {
@@ -145,15 +180,13 @@
       service = null;
       answer = null;
       render();
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      heading.focus({ preventScroll: true });
     });
   }
 
   dialog.querySelector('.consult-guide-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
+    cancelMotion();
     opener?.focus({ preventScroll: true });
     opener = null;
   });
@@ -161,7 +194,7 @@
   back.addEventListener('click', () => {
     if (answer) answer = null;
     else service = null;
-    render();
+    render(true);
   });
 
   consult.addEventListener('click', () => {

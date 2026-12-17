@@ -166,8 +166,8 @@
 }
 
 /* 初期化前やJavaScript無効時にも回答とリンクを読めるようにする */
+.faq-item.active .faq-icon span:last-child { transform: rotate(0deg); }
 .faq-question:not([aria-expanded]) .faq-icon,
-.faq-item.active .faq-icon span:last-child,
 .faq-question[aria-expanded="false"] + .faq-answer {
   display: none;
 }

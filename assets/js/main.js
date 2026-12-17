@@ -94,7 +94,8 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     event.preventDefault();
     if (hash === '#views') {
       views.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      const smooth = link.classList.contains('to-top') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' });
       return;
     }
     if (location.hash !== hash) history.pushState(null, '', hash);
@@ -575,53 +576,6 @@ workModal.addEventListener('close', () => {
       schedule();
     }).observe(track);
   }
-
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const node = entry.target;
-      if (node.id === 'selected-title') {
-        // Keep an intact accessible name while the title appears letter by letter.
-        node.setAttribute('aria-label', node.textContent);
-        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-        const parts = [];
-        while (walker.nextNode()) parts.push(walker.currentNode);
-        let delay = 0;
-        for (const part of parts) {
-          part.replaceWith(...[...part.textContent].map(letter => {
-            const span = document.createElement('span');
-            span.textContent = letter;
-            span.style.animationDelay = (delay++ * 36) + 'ms';
-            span.setAttribute('aria-hidden', 'true');
-            return span;
-          }));
-        }
-      } else {
-        node.classList.add('arriving');
-      }
-      reveal.unobserve(node);
-    }
-  });
-  document.querySelectorAll('[data-reveal], #selected-title').forEach(el => reveal.observe(el));
-
-  const strips = document.querySelector('.voices');
-  const lines = [...strips.children];
-  const distances = [16, -24, 11, -18, 26];
-  function positionLines() {
-    const y = strips.getBoundingClientRect();
-    const progress = (innerHeight - y.top) / (innerHeight + y.height) - .5;
-    lines.forEach((el, i) => {
-      el.style.transform = motion.matches ? '' : 'translateX(' + (progress * distances[i]) + 'vw)';
-    });
-  }
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      positionLines();
-      window.addEventListener('scroll', positionLines, { passive: true });
-    } else {
-      window.removeEventListener('scroll', positionLines);
-    }
-  }).observe(strips);
 
   const diagram = [...document.querySelectorAll('.service-map a')];
   function highlight(id) {

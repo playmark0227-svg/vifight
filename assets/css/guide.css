@@ -115,3 +115,36 @@ html:has(.consult-guide[open]) { overflow: hidden; }
 }
 
 .consult-guide-contact:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .consult-guide[open]::backdrop { animation: guide-dim .2s ease-out; }
+  @keyframes guide-dim { from { opacity: 0; } }
+
+  /* Carry the orange line across the existing divider as each answer lands. */
+  .consult-guide-top { position: relative; }
+  .consult-guide-top::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--guide-accent);
+    transform-origin: left;
+    transform: scaleX(.333);
+    transition: transform .32s var(--curve);
+  }
+  .consult-guide:has(.consult-guide-back:not([hidden])) .consult-guide-top::after { transform: scaleX(.667); }
+  .consult-guide:has(.consult-guide-contact:not([hidden])) .consult-guide-top::after { transform: scaleX(1); }
+
+  .consult-guide button,
+  .consult-guide-choice::after,
+  .consult-guide-contact span { transition: transform .2s var(--curve); }
+  .consult-guide-contact span { display: inline-block; }
+  .consult-guide button:active { transform: scale(.975); transition-duration: .08s; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .consult-guide-choice:hover::after { transform: translateX(4px) rotate(45deg); }
+  .consult-guide-contact:hover span { transform: translate(2px, -2px); }
+  .consult-guide-back:hover:not(:active) { transform: translateX(-3px); }
+  .consult-guide-close:hover:not(:active) { transform: rotate(6deg); }
+}
