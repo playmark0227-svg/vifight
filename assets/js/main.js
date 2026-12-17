@@ -52,8 +52,20 @@ header.addEventListener('focusout', event => {
 });
 window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
 
+const floatingGuide = document.querySelector('.guide-float');
+const hero = document.getElementById('hero');
+
 function updateHeader() {
-  header.classList.toggle('scrolled', window.scrollY > 12);
+  if (!home.classList.contains('is-active') || window.innerWidth <= 960) return;
+  // Leave the wordmark and the next section's playback button unobstructed.
+  const baseline = hero.querySelector('.blueprint').getBoundingClientRect().bottom;
+  const bottom = hero.getBoundingClientRect().bottom;
+  const edge = Math.min(window.innerHeight - 24, bottom + (innerWidth >= 1300 ? 96 : 56));
+  const space = edge - baseline;
+  floatingGuide.hidden = space < 80 || bottom < Math.min(hero.offsetHeight * .78, window.innerHeight * .55);
+  if (floatingGuide.hidden) return;
+  floatingGuide.classList.toggle('compact', window.scrollY > 100 || space < 260);
+  floatingGuide.style.bottom = (window.innerHeight - edge) + 'px';
 }
 
 function showPage(hash, initial = false) {
@@ -72,7 +84,6 @@ function showPage(hash, initial = false) {
   document.title = page === home ? defaultTitle : page.querySelector('h2 span').textContent + '｜ViFight';
   if (!initial) views.focus({ preventScroll: true });
   if (target?.matches('[tabindex="-1"]') && target.closest('.view')) {
-    if (target.matches('details')) target.open = true;
     const smooth = !initial && page === home && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
     target.focus({ preventScroll: true });
@@ -102,6 +113,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 window.addEventListener('popstate', () => showPage(location.hash));
 window.addEventListener('scroll', updateHeader, { passive: true });
 window.addEventListener('resize', updateHeader);
+new ResizeObserver(updateHeader).observe(hero);
 showPage(location.hash, true);
 
 const questions = document.querySelectorAll('.faq-question');
@@ -518,4 +530,78 @@ workModal.addEventListener('close', () => {
       if (taps >= 5) { taps = 0; trigger(); }
     });
   }
+})();
+
+// Native horizontal scrolling supports keyboard, touch and pointer input.
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const rail of document.querySelectorAll('.rail')) {
+    const track = rail.querySelector('.track');
+    const control = rail.querySelector('.playback');
+    let timer;
+    let onScreen = false;
+    let paused = motion.matches;
+    let hovering = false;
+
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || hovering || !onScreen || document.hidden ||
+          track.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
+      timer = setTimeout(() => move(1), 5600);
+    }
+    function move(direction) {
+      const max = track.scrollWidth - track.clientWidth;
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      const x = track.scrollLeft;
+      let left = x + step * direction;
+      if (direction === 1 && x >= max - 2) left = 0;
+      if (direction === -1 && x <= 2) left = max;
+      track.scrollTo({ left, behavior: motion.matches ? 'auto' : 'smooth' });
+      schedule();
+    }
+    function setPaused(value) {
+      paused = value;
+      control.classList.toggle('paused', paused);
+      control.setAttribute('aria-label', paused ? '自動送りを再生' : '自動送りを停止');
+      schedule();
+    }
+    control.addEventListener('click', () => setPaused(!paused));
+    rail.querySelector('.prev').addEventListener('click', () => move(-1));
+    rail.querySelector('.next').addEventListener('click', () => move(1));
+    track.addEventListener('pointerenter', event => {
+      hovering = event.pointerType === 'mouse';
+      schedule();
+    });
+    track.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    track.addEventListener('focusin', schedule);
+    track.addEventListener('focusout', () => queueMicrotask(schedule));
+    track.addEventListener('scroll', schedule, { passive: true });
+    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('close', schedule, true);
+    motion.addEventListener('change', () => setPaused(motion.matches));
+    setPaused(paused);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule();
+    }).observe(track);
+  }
+
+  const diagram = [...document.querySelectorAll('.service-map a')];
+  function highlight(id) {
+    for (const link of diagram) link.classList.toggle('current', link.hash === '#' + id);
+  }
+  highlight('offer-web');
+  // Use a horizontal line in the visible area, including on wide screens.
+  const articles = [...document.querySelectorAll('.departments article')];
+  let activeService;
+  function watchServices() {
+    activeService?.disconnect();
+    const at = Math.round(innerHeight * .45);
+    activeService = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) highlight(entry.target.id);
+    }, { rootMargin: '-' + at + 'px 0px -' + (innerHeight - at - 1) + 'px 0px' });
+    articles.forEach(el => activeService.observe(el));
+  }
+  watchServices();
+  window.addEventListener('resize', watchServices);
 })();

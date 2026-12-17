@@ -1,78 +1,109 @@
-/* The static page is also the reduced-motion layout. */
+/* The static page is the resting frame. All movement is optional. */
+.blueprint .replay { position: absolute; inset: 0; display: none; width: 100%; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  :root { --spring: cubic-bezier(.22,.9,.32,1.25); }
-  @keyframes arrive { from { opacity: 0; translate: 0 24px; } }
-  @keyframes type { from { opacity: 0; } }
-  @keyframes set-line { from { opacity: 0; translate: 0 .44em; rotate: 1.6deg; } }
-  @keyframes flag { from { opacity: 0; scale: .35 1; } }
-  @keyframes develop { from { opacity: .1; translate: 0 28px; scale: .975; } }
-  @keyframes cascade { from { opacity: 0; translate: 10px -8px; } }
-  @keyframes spin-in { from { rotate: -130deg; scale: .45; opacity: 0; } }
-
-  .hero h1 span { animation: set-line .7s .05s var(--curve) backwards; transform-origin: left bottom; }
-  .hero h1 span + span { animation-delay: .14s; }
-  .intro { animation: arrive .62s .22s var(--curve) backwards; }
-  .hero-actions { animation: arrive .62s .31s var(--curve) backwards; }
-  .sculpture { animation: develop .64s var(--curve); }
-  .projection .measure { transition: opacity .33s; }
-  .turning .measure { opacity: 0; transition-duration: .12s; }
-  .turn span { animation: spin-in .62s .42s var(--curve) backwards; }
-  .turn svg { transition: rotate .55s var(--curve); }
-  .turn:hover svg { rotate: -45deg; }
-  .playing .turn svg { display: none; }
-  .playing .turn span::before { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
-
-  [data-reveal].in-view, .in-view:is(.work-item,.service-item,.flow-step) {
-    animation: arrive .67s var(--curve) backwards;
+  :root {
+    --spring: cubic-bezier(.2,.9,.26,1.24);
+    --sweep: cubic-bezier(.65,0,.2,1);
   }
-  .chapter.in-view h2 span { animation: set-line .65s var(--curve); }
-  .projects .in-view .screen img { animation: develop .86s var(--curve); }
-  .projects .in-view .caption { animation: arrive .52s .16s var(--curve) backwards; }
-  .portrait.in-view { animation: develop .75s var(--curve); }
-  .offers [open] .offer-detail { animation: answer .35s var(--curve); }
-  .offers [open] svg :is(path,rect,ellipse) { animation: cascade .5s var(--curve) backwards; }
-  .offers [open] svg :nth-child(2) { animation-delay: .06s; }
-  .offers [open] svg :nth-child(n+3) { animation-delay: .12s; }
-  .offers summary::after { transition: rotate .42s var(--curve), border-color .3s; }
-  .offers [open] summary::after { rotate: 180deg; }
-  :is(.underlink,.caption,.pill,.inquiry,.contact-link) .arrow { transition: transform .4s var(--curve); }
-  .screen img { transition: transform .7s var(--curve); }
-  .work-modal-close { transition: transform .3s var(--spring); }
-  .work-modal-close:active { transform: scale(.88); }
-  @media (hover: hover) and (pointer: fine) {
-    .wordmark:hover img { animation: flag .5s var(--curve); }
-    .pill:hover { background-color: #ff9155; }
-    .contact-link:hover { color: var(--ink); background-color: white; }
-    .contact-link:hover .arrow { color: inherit; }
-    .projects button:hover img { transform: scale(1.045); }
-    :is(.underlink,.contact-link,.pill,.projects button,.inquiry):hover .arrow { transform: rotate(0deg); }
-    .hero-actions .pill:hover .arrow { transform: translateY(4px) rotate(90deg); }
-    .inquiry:hover { background-color: #282b2c; }
-    .work-modal-close:hover { transform: rotate(90deg); }
-    .tab-pager a .arrow { transition: translate .32s var(--curve); }
-    .tab-pager a:first-child:hover .arrow { translate: -6px; }
-    .tab-pager a:last-child:hover .arrow { translate: 6px; }
+
+  /* The drafting line leads the type. The regular image takes over at rest. */
+  .blueprint .replay { display: block; }
+  .blueprint.drawing .assembly { visibility: visible; }
+  .blueprint.drawing::before { animation: register .84s var(--curve) backwards; }
+  .blueprint.drawing .outline {
+    fill: none; stroke: #19191f; stroke-width: 1.5;
+    animation: pencil 1.34s ease both;
+  }
+  .blueprint.drawing .glyphs use {
+    fill: #060608;
+    transform-box: fill-box; transform-origin: center bottom;
+    animation: set-type .56s calc(.17s + .115s * var(--order)) var(--curve) both;
+  }
+  .blueprint.drawing .glyphs use:last-child {
+    transform-origin: center; animation-name: punctuation;
+  }
+  .blueprint.drawing .ruler { animation: measure 1.23s .04s cubic-bezier(.32,0,.64,1) both; }
+  .blueprint.drawing .imprint {
+    transform-box: fill-box; transform-origin: center;
+    animation: stamp .55s 1.14s ease-out both;
+  }
+  .blueprint.drawing img { animation: handover 1.69s steps(1) backwards; }
+  @keyframes register {
+    from { opacity: 0; transform: scale(.88,.36); }
+    65% { opacity: 1; transform: scale(1.01); }
+  }
+  @keyframes pencil {
+    0%, 100% { opacity: 0; }
+    12% { opacity: .6; }
+    78% { opacity: .3; }
+  }
+  @keyframes measure {
+    0% { transform: translateX(-1%); opacity: 0; }
+    8%, 86% { opacity: 1; }
+    100% { transform: translateX(101%); opacity: 0; }
+  }
+  @keyframes set-type {
+    from { transform: translateY(18px) scaleY(.08) skewX(-9deg); opacity: 0; }
+    40% { opacity: 1; }
+    73% { transform: translateY(-3px) scaleY(1.025); }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes punctuation {
+    0% { opacity: 0; transform: translateY(-140px) scale(.65); }
+    34% { opacity: 1; transform: scale(1.23,.82); }
+    64% { transform: translateY(-17px) scale(.97,1.05); }
+    86% { transform: scale(1.06,.96); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes stamp {
+    from { opacity: 1; transform: scale(.75); }
+    to { opacity: 0; transform: scale(2.45); }
+  }
+  @keyframes handover { from { opacity: .025; } to { opacity: 1; } }
+
+  .hero h1 > span { overflow: clip; }
+  .hero h1 .letter {
+    display: inline-block;
+    animation: rise .63s calc(.25s + .027s * var(--order)) var(--curve) backwards;
+  }
+  .hero p { animation: arrive .64s .76s var(--curve) backwards; }
+  .guide-float:not(.compact) { transform-origin: 90% 90%; animation: corner .46s var(--spring) backwards; }
+  .hero:has(.drawing:not(.replaying)) ~ .guide-float:not(.compact) { animation-delay: .72s; }
+  .guide-float.compact { animation: settle .32s var(--curve) backwards; transform-origin: bottom right; }
+  @keyframes corner {
+    from { opacity: 0; transform: translateY(22px) rotate(5deg) scale(.83); }
+  }
+  @keyframes settle {
+    from { opacity: .72; transform: scale(1.07); }
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(104%) rotate(4deg); }
+    46% { opacity: 1; }
   }
 
   /* A rule for reading progress and a short slide for menus. */
   .site-header::after {
-    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--ink);
+    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--orange);
     transform-origin: left; transform: scaleX(var(--read,0)); pointer-events: none;
   }
-  #navigation > a, .service-menu > a, .directory nav a { position: relative; }
-  #navigation > a::before, .service-menu > a::before, .directory nav a::before {
+  #navigation > a, .service-menu > a, .directory-links a { position: relative; }
+  #navigation > a::before, .service-menu > a::before, .directory-links a::before {
     content: ""; position: absolute; inset: auto 0 -4px; height: 2px;
-    background: currentColor; transform: scaleX(0); transform-origin: right;
+    background: var(--orange); transform: scaleX(0); transform-origin: right;
     transition: transform .32s var(--curve);
   }
   #navigation a:hover, #navigation a[aria-current] { text-decoration: none; }
   #navigation > a:is(:hover,:focus-visible,[aria-current])::before,
   .service-menu > a:is(:hover,:focus-visible,[aria-current])::before,
-  .directory nav a:is(:hover,:focus-visible)::before { transform: scaleX(1); transform-origin: left; }
-  .directory nav a::before { bottom: .25em; height: 1px; background: var(--orange); }
+  .directory-links a:is(:hover,:focus-visible)::before { transform: scaleX(1); transform-origin: left; }
+  .directory-links a::before { bottom: .25em; height: 1px; }
   #service-links:not([hidden]) { transform-origin: top; animation: dropdown .27s var(--curve) backwards; }
   #service-links a:hover .arrow { transform: translateX(5px); }
   #service-links .arrow { transition: transform .3s var(--curve); }
+  .nav-logo { overflow: hidden; }
   @keyframes dropdown { from { opacity: 0; transform: translateY(-8px) scaleY(.93); } }
   @media (max-width: 960px) {
     .open #navigation { animation: dropdown .32s var(--curve) backwards; }
@@ -84,6 +115,102 @@
   }
   @keyframes slide-in { from { opacity: 0; transform: translateX(-20px); } }
 
+  /* Headings move in lines, photos appear behind a sliding orange edge. */
+  .journal-head h2 .letter { animation: type .22s calc(.032s * var(--order)) ease backwards; }
+  @keyframes type { from { opacity: 0; } }
+  .in-view[data-reveal]:not(.origin h2,.method-body,.landscape,.departments article),
+  .in-view:is(.offer-intro,.more a,.footer-logo,.directory-links > *),
+  .service-item.in-view .service-item-inner > *,
+  .in-view:is(.flow-step,.message,.about-profile,.contact-grid > *) {
+    animation: arrive .64s var(--curve) backwards;
+  }
+  .origin h2.in-view > span, .method-body.in-view h3 span {
+    animation: set-line .76s var(--curve) backwards;
+    transform-origin: left bottom;
+  }
+  .origin h2.in-view > span:nth-child(2), .method-body.in-view h3 span:nth-child(2) { animation-delay: .11s; }
+  .method-body.in-view h3 span:nth-child(3) { animation-delay: .22s; }
+  .method-body.in-view .recipient { transform-origin: left; transform-box: fill-box; animation: draw-rule .52s calc(.42s + var(--n,0) * .34s) var(--curve) backwards; }
+  .method-body.in-view > :not(h3,.transfer) { animation: arrive .62s .27s var(--curve) backwards; }
+  .in-view .work-image::after, .landscape.in-view::after, .footer-logo.in-view::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: var(--orange); transform-origin: right;
+    animation: pull-sheet .75s var(--delay,0s) var(--sweep) backwards;
+    transform: scaleX(0);
+  }
+  .landscape picture { display: block; }
+  .landscape.in-view img { animation: zoom 1.34s var(--curve) backwards; }
+  .landscape.in-view figcaption { animation: arrive .6s .5s var(--curve) backwards; }
+  .footer-logo { position: relative; }
+  .footer-logo.in-view::after { top: 2.3vw; background: var(--ink); border-left: 5px solid var(--orange); }
+  @keyframes set-line {
+    from { opacity: 0; transform: translateY(.38em) skewY(4deg) scaleY(.84); }
+    78% { opacity: 1; }
+  }
+  @keyframes pull-sheet {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  @keyframes zoom { from { transform: scale(1.18); } }
+
+  .in-view:is(.story,.work-item) .work-image,
+  .in-view:is(.story,.work-item) :is(.tag,.work-info,.story-title,.read) {
+    animation: arrive .55s var(--delay,0s) var(--curve) backwards;
+  }
+  .in-view:is(.story,.work-item) :is(.tag,.work-info,.story-title,.read) {
+    animation-delay: calc(var(--delay,0s) + .14s);
+  }
+  .story.in-view .issue::after { transform-origin: left; animation: draw-rule .65s var(--delay,0s) var(--curve) backwards; }
+  @keyframes draw-rule { from { transform: scaleX(0); } }
+  .voices.in-view > p { animation: unfurl .61s var(--delay,0s) var(--curve) backwards; }
+  @keyframes unfurl { from { opacity: 0; transform: scaleY(.08); } }
+  .service-map a::before { transition: transform .42s var(--curve); }
+  .service-map.in-view a { animation: stack .58s var(--delay,0s) var(--spring) backwards; }
+  @keyframes stack { from { opacity: 0; transform: translateY(-30px) scale(.94); } }
+  .departments article.in-view .field { animation: slide-in .55s var(--curve) backwards; }
+  .departments article.in-view h3 { animation: arrive .58s .08s var(--curve) backwards; }
+  .departments article.in-view p { animation: arrive .6s .16s var(--curve) backwards; }
+  .departments article.in-view .field .round { animation: bounce .52s .17s var(--spring) backwards; }
+  @keyframes bounce { from { opacity: 0; transform: scale(.42) rotate(-50deg); } }
+
+  /* Links, dialog and inner pages share the same timing. */
+  :is(.contact-link,.cta) {
+    position: relative; isolation: isolate; overflow: hidden;
+  }
+  :is(.contact-link,.cta)::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; background: #ff9b61;
+    transform: scaleX(0); transform-origin: right; transition: transform .37s var(--curve);
+  }
+  :is(.contact-link,.cta):is(:hover,:focus-visible)::before {
+    transform-origin: left; transform: scaleX(1);
+  }
+  .round, .guide-float small { overflow: hidden; }
+  .playback, .steps button, .work-modal-close { transition: transform .3s var(--spring); }
+  .steps button:active, .playback:active, .work-modal-close:active { transform: scale(.88); }
+  .playback::before { animation: bounce .3s var(--spring) backwards; }
+  .playback.paused::before { animation-name: type; }
+  @media (hover:hover) and (pointer:fine) {
+    .nav-logo:hover img { animation: flip .45s var(--curve); }
+    :is(.guide-float,.cta,.story,.more a,.departments a):hover .arrow { animation: shoot .5s var(--curve); }
+    .playback:hover:not(:active), .steps button:hover:not(:active) { transform: scale(1.09); }
+    .work-modal-close:hover:not(:active) { transform: rotate(90deg); }
+    .guide-float:hover b { animation: nudge .55s var(--curve); }
+    .guide-float:hover small .arrow { animation-name: nudge; }
+    .tab-pager a .arrow { transition: translate .32s var(--curve); }
+    .tab-pager a:first-child:hover .arrow { translate: -6px; }
+    .tab-pager a:last-child:hover .arrow { translate: 6px; }
+  }
+  @keyframes nudge { 40% { transform: translateX(6px); } }
+  @keyframes flip {
+    33% { transform: translateY(-102%); opacity: 0; }
+    34% { transform: translateY(102%); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes shoot {
+    42% { transform: translateX(175%); opacity: 0; }
+    43% { transform: translateX(-175%); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
   .view.is-active .section-header h2 { animation: set-line .57s var(--curve) backwards; transform-origin: left bottom; }
   .view.is-active .section-header h2 span, .view.is-active .section-lead { animation: arrive .5s .085s var(--curve) backwards; }
   .faq-icon span { transition: transform .35s var(--spring); }
@@ -94,34 +221,13 @@
   .work-modal[open] .work-modal-body { animation: arrive .37s .085s var(--curve) backwards; }
   .work-modal[open] .wm-view > :not([hidden]) { animation: type .26s ease backwards; }
   @keyframes open-case { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+
+  /* Finite entrances can pause if a visitor switches tabs or scrolls past. */
+  .motion-paused, .motion-paused *, .motion-paused::before, .motion-paused::after,
+  .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
 }
 
-/* The logotype is typeset once, from the construction lines outwards. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  @keyframes transfer { from { transform:translateY(34px) skewY(7deg); opacity:0; } }
-  @keyframes grow { from { transform:scaleX(0); } }
-  @keyframes raise { from { transform:translateY(22%) rotate(-8deg); opacity:0; } }
-  @keyframes dial-in { from { transform:scale(.72) rotate(-60deg); opacity:0; } }
-  @keyframes crosshair { from { transform:rotate(-120deg); } }
-  .type-ink > g { animation:transfer .74s var(--curve) backwards; transform-box:fill-box; transform-origin:bottom left; }
-  .type-ink > :nth-child(2) { animation-delay:60ms; }
-  .type-ink > :nth-child(3) { animation-delay:120ms; }
-  .type-ink > :nth-child(4) { animation-delay:180ms; }
-  .type-ink > :nth-child(5) { animation-delay:240ms; }
-  .type-ink > :nth-child(6) { animation-delay:300ms; }
-  .type-ink > :nth-child(7) { animation-delay:360ms; }
-  .identity .guides { animation:grow .7s var(--curve) backwards; transform-origin:left; }
-  .identity .pins > :last-child { animation:crosshair 1.24s var(--curve); transform-origin:463px 131px; }
-  .colophon::after { animation:grow 1.15s .28s var(--curve) backwards; transform-origin:left; }
-  .rig .scale-ring { animation:dial-in 1.1s var(--curve); transform-origin:480px 452px; }
-  .rig { animation:develop .76s var(--curve); }
-  .drive-detail img { transition:transform .92s var(--curve); }
-  .inquiry:is(:hover,:focus-visible) .drive-detail img { transform:skewX(17deg) rotate(-6deg) scale(1.09); }
-  .portrait.in-view figcaption { animation:slide-in .6s .33s var(--curve) backwards; }
-  .client h2.in-view use { animation:cascade .65s var(--curve) backwards; }
-  .client h2.in-view use + use { animation-delay:.15s; }
-  @media (hover:hover) and (pointer:fine) {
-    .portrait img { transition:filter .55s; }
-    .portrait:hover img { filter:grayscale(0); }
-  }
+@media print, (prefers-reduced-motion: reduce) {
+  .landscape picture { transform: none !important; }
+  .voices p { translate: none !important; }
 }

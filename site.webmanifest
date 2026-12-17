@@ -6,7 +6,7 @@
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",
-  "theme_color": "#ff702b",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "assets/images/fold.svg",

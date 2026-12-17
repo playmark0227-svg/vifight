@@ -1,125 +1,131 @@
-// The HTML contains the complete resting projection, even without scripting.
+// Finite animations and scroll effects for the main site.
 (() => {
   'use strict';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const header = document.querySelector('.site-header');
-  const sculpture = document.querySelector('.sculpture');
-  const plates = [...sculpture.querySelectorAll('.plates use')];
-  const turn = sculpture.querySelector('.turn');
-  const duration = 2700;
-  let inFrame = false;
-  let autoPlay = true;
-  let start;
-  let elapsed = 0;
-  let frame = null;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const masthead = document.querySelector('.site-header');
+  const mark = document.querySelector('.blueprint');
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'replay';
+  replay.setAttribute('aria-label', 'ViFightのロゴアニメーションを再生');
+  mark.append(replay);
 
-  // Each plate is parallel to the XZ plane, with a small twist about Y.
-  function project(time, layer) {
-    const rad = Math.PI / 180;
-    const wave = Math.sin(time * Math.PI * 2);
-    const motion = Math.sin(Math.PI * time) ** 2;
-    const yaw = (31 - 68 * motion ** 1.1 + 6 * wave) * rad;
-    const pitch = (19 - 8 * motion + 7 * wave * motion) * rad;
-    const roll = (-11 + 20 * motion) * rad;
-    const twist = ((22 - 49 * motion) * (layer - .5)
-      + Math.sin(3 * Math.PI * time - 2.6 * layer) * motion * 21) * rad;
-    const depth = (186 + 43 * motion) * (layer - .5);
-    const scale = 1 / (1 + .1 * motion);
-    const { cos, sin } = Math;
-    function screen(x, y, z) {
-      const across = cos(yaw) * x + sin(yaw) * y;
-      const up = sin(pitch) * (cos(yaw) * y - sin(yaw) * x) + cos(pitch) * z;
-      return [scale * (cos(roll) * across + sin(roll) * up),
-        scale * (sin(roll) * across - cos(roll) * up)];
-    }
-    const [dx, dy] = screen(0, depth, 0);
-    const matrix = [
-      ...screen(cos(twist), 0, -sin(twist)),
-      ...screen(-sin(twist), 0, -cos(twist)),
-      335 + dx, 292 + dy
-    ];
-    return matrix.map(value => Math.round(value * 10000) / 10000);
-  }
-
-  function draw(time) {
-    plates.forEach((plate, i) => {
-      const matrix = project(time, 1 - i / (plates.length - 1));
-      plate.setAttribute('transform', 'matrix(' + matrix.join(' ') + ')');
-    });
-  }
-
-  function pause(reset = false) {
-    if (frame !== null) cancelAnimationFrame(frame);
-    frame = null;
-    sculpture.classList.remove('playing');
-    turn.setAttribute('aria-label', reset ? '立体のVを回す' : '回転を再開');
-    if (reset) {
-      if (elapsed > 0) draw(0);
-      elapsed = 0;
-      sculpture.classList.remove('turning');
-    }
-  }
-
-  function tick(now) {
-    elapsed = Math.max(0, now - start);
-    if (elapsed >= duration) {
-      pause(true);
-      return;
-    }
-    draw(elapsed / duration);
-    frame = requestAnimationFrame(tick);
-  }
-
-  function play() {
-    if (reduce.matches || frame !== null) return;
-    autoPlay = false;
-    start = performance.now() - elapsed;
-    sculpture.classList.add('playing', 'turning');
-    turn.setAttribute('aria-label', '回転を一時停止');
-    frame = requestAnimationFrame(tick);
-  }
-
-  function syncMotion() {
-    turn.hidden = reduce.matches;
-    if (document.hidden || reduce.matches || !inFrame) pause(true);
-    else if (autoPlay) play();
-  }
-  turn.addEventListener('click', () => frame === null ? play() : pause());
-  document.addEventListener('visibilitychange', syncMotion);
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inFrame = entry.intersectionRatio >= .15;
-      syncMotion();
-    }, { threshold: .15, rootMargin: '-68px 0px 0px' }).observe(sculpture);
-
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('in-view');
-        reveal.unobserve(entry.target);
-      }
-    }, { rootMargin: '0px 0px 6% 0px' });
-    document.querySelectorAll('[data-reveal],.work-item,.service-item,.flow-step').forEach(el => reveal.observe(el));
-  }
-
-  let framePending = false;
-  function renderProgress() {
-    framePending = false;
-    const distance = document.documentElement.scrollHeight - innerHeight;
-    header.style.setProperty('--read', Math.max(0, Math.min(1, scrollY / Math.max(1, distance))));
-  }
-  function scheduleProgress() {
-    if (reduce.matches || framePending) return;
-    framePending = true;
-    requestAnimationFrame(renderProgress);
-  }
-  addEventListener('scroll', scheduleProgress, { passive: true });
-  addEventListener('resize', scheduleProgress);
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
-  reduce.addEventListener('change', () => {
-    syncMotion();
-    scheduleProgress();
+  // The separate SVG pieces only exist visually while the mark is drawing.
+  function finishDrawing() { mark.classList.remove('drawing', 'replaying'); }
+  mark.addEventListener('animationend', event => {
+    if (event.animationName === 'handover') finishDrawing();
   });
-  scheduleProgress();
+  replay.addEventListener('click', () => {
+    if (reduced.matches || mark.classList.contains('drawing')) return;
+    mark.classList.add('drawing', 'replaying');
+  });
+  // If the script arrived after the CSS intro, the end event has already fired.
+  const image = mark.querySelector('img');
+  if (reduced.matches || (image.getAnimations && !image.getAnimations().length)) finishDrawing();
+
+  function letterSequence(node) {
+    if (node.querySelector('.letter')) return;
+    node.setAttribute('aria-label', node.textContent);
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    while (walker.nextNode()) parts.push(walker.currentNode);
+    let order = 0;
+    for (const text of parts) {
+      text.replaceWith(...[...text.textContent].map(character => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.textContent = character;
+        span.style.setProperty('--order', order++);
+        span.setAttribute('aria-hidden', 'true');
+        return span;
+      }));
+    }
+  }
+  if (!reduced.matches) letterSequence(document.querySelector('.hero h1'));
+
+  // Only animate the cards currently entering the viewport. No delay piles up
+  // when the visitor jumps between sections or opens a deep link.
+  const watched = [
+    '[data-reveal]', '#selected-title', '.story', '.work-item',
+    '.offer-intro', '.service-map', '.more a', '.directory-links > *', '.footer-logo',
+    '.service-item', '.flow-step', '.message', '.about-profile', '.contact-grid > *'
+  ];
+  const enter = new IntersectionObserver(entries => {
+    let index = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      enter.unobserve(target);
+      if (reduced.matches) continue;
+      if (target.id === 'selected-title') letterSequence(target);
+      if (target.matches('.story, .work-item')) {
+        target.style.setProperty('--delay', Math.min(index++, 4) * 65 + 'ms');
+      }
+      target.classList.add('in-view');
+    }
+  });
+  document.querySelectorAll(watched.join(',')).forEach(node => enter.observe(node));
+
+  const strips = document.querySelector('.voices');
+  const landscape = document.querySelector('.landscape');
+  const photo = landscape.querySelector('picture');
+  const lines = [...strips.children];
+  const distances = [52, -76, 45, -62, 80];
+  for (const row of [strips, document.querySelector('.service-map')]) {
+    [...row.children].forEach((el, i) => el.style.setProperty('--delay', i * 70 + 'ms'));
+  }
+
+  const visible = new Set();
+  const viewport = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+      target.classList.toggle('motion-paused', !isIntersecting);
+      if (isIntersecting && target === strips) strips.classList.add('in-view');
+    }
+    requestPaint();
+  });
+  [mark, strips, landscape].forEach(el => viewport.observe(el));
+
+  // One frame per group of scroll/resize events. Read geometry before writing.
+  let frame = 0;
+  function requestPaint() {
+    if (!frame && !reduced.matches && !document.hidden) frame = requestAnimationFrame(paint);
+  }
+  function progress(element) {
+    const rect = element.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (innerHeight - rect.top) / (innerHeight + rect.height))) - .5;
+  }
+  function paint() {
+    frame = 0;
+    if (reduced.matches) return;
+    const limit = Math.max(1, root.scrollHeight - innerHeight);
+    const fraction = Math.min(1, Math.max(0, scrollY / limit));
+    const shift = visible.has(strips) ? progress(strips) : null;
+    const pan = visible.has(landscape) ? progress(landscape) : null;
+    masthead.style.setProperty('--read', fraction.toFixed(4));
+    if (shift !== null) {
+      lines.forEach((el, i) => { el.style.translate = (shift * distances[i]).toFixed(2) + 'vw'; });
+    }
+    if (pan !== null) {
+      photo.style.transform = 'translateY(' + (pan * 12).toFixed(2) + '%) scale(1.13)';
+    }
+  }
+  window.addEventListener('scroll', requestPaint, { passive: true });
+  window.addEventListener('resize', requestPaint);
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('motion-paused', document.hidden);
+    requestPaint();
+  });
+  new ResizeObserver(requestPaint).observe(document.body);
+  reduced.addEventListener('change', () => {
+    finishDrawing();
+    if (!reduced.matches) requestPaint();
+    else {
+      lines.forEach(el => el.style.removeProperty('translate'));
+      photo.style.removeProperty('transform');
+      masthead.style.removeProperty('--read');
+    }
+  });
+  requestPaint();
 })();

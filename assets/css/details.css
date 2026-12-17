@@ -103,7 +103,7 @@
   flex-shrink: 0;
   padding: .875rem clamp(1rem, 2vw, 1.75rem);
   border: 1px solid var(--orange);
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--orange);
   color: var(--ink);
   font-size: 1rem;
@@ -167,6 +167,7 @@
 }
 
 .faq-icon {
+  border-radius: 50%;
   display: grid;
   place-items: center;
   flex: none;

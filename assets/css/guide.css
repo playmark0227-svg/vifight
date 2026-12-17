@@ -7,7 +7,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--ink);
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--soft);
   color: var(--ink);
   font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
@@ -80,7 +80,7 @@ html:has(.consult-guide[open]) { overflow: hidden; }
   gap: .75rem;
   padding: .75rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--paper);
   font-weight: 700;
   line-height: 1.45;
@@ -120,7 +120,7 @@ html:has(.consult-guide[open]) { overflow: hidden; }
   flex: 1 1 auto;
   padding: .7rem 1rem;
   border: 1px solid var(--orange);
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--orange);
   color: var(--ink);
   font-weight: 700;
