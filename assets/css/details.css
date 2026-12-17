@@ -34,6 +34,7 @@
   font: 500 0.9375rem/1.4 var(--mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: .05em;
+  box-shadow: inset 0 -2px var(--orange);
 }
 
 .service-content,
@@ -101,10 +102,10 @@
   gap: clamp(1rem, 3.5vw, 3rem);
   flex-shrink: 0;
   padding: .875rem clamp(1rem, 2vw, 1.75rem);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--orange);
   border-radius: 2px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--orange);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
@@ -123,8 +124,9 @@
 
 .tab-callout-btn:hover,
 .form-submit:enabled:hover {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 
 .tab-callout-btn:focus-visible,
@@ -160,8 +162,8 @@
 
 .faq-question:hover .faq-icon,
 .faq-item.active .faq-icon {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--orange);
+  color: var(--ink);
 }
 
 .faq-icon {

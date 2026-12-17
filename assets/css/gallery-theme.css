@@ -2,6 +2,7 @@
 :root {
   --gallery-ease: cubic-bezier(.2,.74,.22,1);
   --ink: #181a1b;
+  --orange: #ff702b;
   --paper: #f5f6f6;
   --line: #d4d7d8;
   --muted: #55595b;
@@ -90,7 +91,7 @@ body.works-page ::selection {
 
 .gallery-header nav a:not(.gallery-contact):hover,
 .gallery-footer nav a:hover {
-  text-decoration: underline 2px var(--ink);
+  text-decoration: underline 2px var(--orange);
   text-underline-offset: 6px;
 }
 
@@ -108,7 +109,8 @@ body a.gallery-contact {
   transition: transform .22s var(--gallery-ease);
 }
 
-.gallery-contact:hover { background: #414547; color: white; }
+body .gallery-cta .gallery-contact, body a.gallery-contact:hover { background: var(--orange); color: var(--ink); }
+body .gallery-cta .gallery-contact:hover { background: #ff9155; }
 
 /* Section title and project navigation */
 .gallery-hero {
@@ -207,7 +209,7 @@ body .wk-filter .wf-chip.is-active {
 }
 
 :is(.pf-chip, .wf-chip):is(.is-active, :hover)::before {
-  background: var(--ink);
+  background: var(--orange);
 }
 
 .wk-status:empty { display: none; }
@@ -348,7 +350,7 @@ body.pf-page a.pf-m-btn {
   box-shadow: none;
 }
 
-body.pf-page a.pf-m-btn { border-radius: 2px; }
+body.pf-page a.pf-m-btn { border-radius: 2px; color: var(--ink); background: var(--orange); }
 body.pf-page a.pf-m-btn--ghost { background: var(--paper); color: var(--ink); }
 .wk-lb-close,
 .wk-lb-arrow {

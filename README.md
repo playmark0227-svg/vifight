@@ -27,8 +27,8 @@ assets/
   js/motion.js          Vの回転再生・画面内での登場・スクロール連動
   js/gallery-motion.js  制作事例と実績ギャラリーの表示演出
   js/guide.js           相談診断（スタイルは css/guide.css）
-  images/               ロゴ（draft.svg）、写真、実績、シェア画像
-  images/hero/          共有画像（draft-share.jpg）
+  images/               ロゴ（fold.svg）、写真、実績、シェア画像
+  images/hero/          共有画像（draft-orange.jpg）
 ```
 
 ## 編集時のルール

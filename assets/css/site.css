@@ -1,7 +1,8 @@
 /* ViFight • public website */
 :root {
   --ink: #181a1b;
-  --accent: #303438;
+  --orange: #ff702b;
+  --accent: #a73300;
   --muted: #55595b;
   --line: #d4d7d8;
   --paper: #fff;
@@ -28,7 +29,7 @@ body {
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
-::selection { color: white; background: var(--ink); }
+::selection { color: var(--ink); background: #ffae83; }
 button, input, select, textarea { color: inherit; font: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
@@ -72,7 +73,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
 }
 #navigation, .service-menu { display: flex; align-items: center; }
 #navigation { gap: clamp(18px, 2.46vw, 48px); }
-#navigation a:hover, #navigation a[aria-current] { text-decoration: underline var(--ink) 2px; text-underline-offset: 7px; }
+#navigation a:hover, #navigation a[aria-current] { text-decoration: underline var(--orange) 2px; text-underline-offset: 7px; }
 .service-menu { position: relative; }
 .service-toggle { width: 30px; height: 42px; margin-right: -8px; }
 .service-toggle::before { content: "+"; display: inline-block; font: 400 19px/1 var(--latin); transition: transform .32s; }
@@ -97,8 +98,10 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   display: inline-flex; align-items: center; justify-content: center; gap: 1.45em;
   font-weight: 900; line-height: 1.5; white-space: nowrap;
 }
-.contact-link, .pill { color: white; background: var(--ink); border-radius: 2px; }
-.pill { padding: 1.1em 1.8em; font-size: clamp(14px, 1vw, 16px); }
+.contact-link, .pill { border-radius: 2px; }
+.contact-link { color: white; background: var(--ink); }
+.contact-link .arrow { color: var(--orange); }
+.pill { color: var(--ink); background: var(--orange); padding: 1.1em 1.8em; font-size: clamp(14px, 1vw, 16px); }
 .contact-link { padding: .92em 1.7em; gap: 1em; font-size: 13px; }
 .underlink { gap: 1em; font-size: clamp(14px, 1vw, 16px); padding: .52em .38em .52em 0; border-bottom: 1px solid; }
 .underlink:hover { color: var(--accent); }
@@ -145,6 +148,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
 }
 .location::before {
   content: ""; width: 2.45em; height: 1em;
+  color: var(--orange);
   background: repeating-linear-gradient(120deg,transparent 0 2.6px,currentColor 2.6px 3.6px,transparent 3.6px 5px);
 }
 .hero h1 {
@@ -152,6 +156,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   font-size: clamp(33px, 4.16vw, 70px); letter-spacing: -.035em; line-height: 1.31;
 }
 .hero h1 span { display: block; white-space: nowrap; }
+.hero h1 em { font-style: normal; color: var(--orange); }
 .hero h1 b { font: 700 1.14em/.9 var(--latin); letter-spacing: -.045em; margin-right: .095em; }
 .intro { font-size: clamp(15px,1.1vw,17px); letter-spacing: .025em; line-height: 1.95; font-weight: 500; }
 .hero-actions { display: flex; align-items: center; gap: min(2.6vw,42px); margin-top: clamp(26px,2.45vw,42px); }
@@ -164,7 +169,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   width: clamp(36px,3vw,46px); aspect-ratio: 1; border: 1px solid #8c9091; background: #fff;
   border-radius: 50%;
 }
-.turn:hover span { border-color: var(--ink); color: white; background: var(--ink); }
+.turn:hover span { border-color: var(--orange); color: var(--ink); background: var(--orange); }
 
 /* A selection of sites and apps */
 .highlights { padding: clamp(48px,4.7vw,82px) 0 var(--section-gap); }
@@ -205,8 +210,9 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   background: linear-gradient(currentColor,currentColor) center / 40% 2px no-repeat,
               linear-gradient(currentColor,currentColor) center / 2px 40% no-repeat;
 }
-.offers [open] summary::after { background-size: 40% 2px, 0 0; border-color: var(--ink); }
-.offers summary:hover::after { border-color: var(--ink); }
+.offers [open] svg { stroke: var(--orange); }
+.offers [open] summary::after { background-size: 40% 2px, 0 0; border-color: var(--orange); }
+.offers summary:hover::after { border-color: var(--orange); }
 .offer-detail { padding: 0 0 clamp(30px,3vw,48px) var(--icon); }
 .offer-detail p { max-width: 40em; font-size: clamp(15px,1.09vw,17px); }
 .offer-detail .underlink { margin-top: 20px; }
@@ -216,12 +222,11 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   color: white; background: var(--ink); border-radius: 2px;
 }
 .guide-band p { margin-top: .5em; font-size: clamp(14px,1.1vw,17px); }
-.guide-band button { color: var(--ink); background: white; }
 
 /* People and contact */
 .client { display: grid; grid-template-columns: 29% 1fr; align-items: baseline; padding-block: var(--section-gap); }
 .client h2 { font-size: clamp(14px,1.06vw,17px); }
-.client h2::before { content: "“"; display: block; font: 700 4em/.52 var(--latin); color: var(--ink); }
+.client h2::before { content: "“"; display: block; font: 700 4em/.52 var(--latin); color: var(--orange); }
 .client blockquote { max-width: 36em; font-size: clamp(18px,1.44vw,24px); line-height: 1.88; font-weight: 700; }
 .client figcaption { margin-top: 1.6em; font-weight: 700; }
 .studio { overflow: hidden; }
@@ -236,7 +241,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
 .inquiry h2 { font-size: min(3.5vw,58px); letter-spacing: -.04em; }
 .inquiry p { margin-top: 1em; font-size: clamp(14px,1.06vw,17px); font-weight: 700; }
 .inquiry p br { display: none; }
-.inquiry .arrow { margin-right: .25em; font-size: min(6.4vw,110px); }
+.inquiry .arrow { color: var(--orange); margin-right: .25em; font-size: min(6.4vw,110px); }
 
 /* Site directory */
 .footer { font-size: 14px; font-weight: 700; }
@@ -380,7 +385,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   .service-toggle { position: absolute; top: 5px; right: 0; width: 44px; margin: 0; }
   #service-links { position: static; font-size: 14px; width: 100%; background: var(--soft); border: none; }
   #service-links a { padding-block: 12px; }
-  #navigation .guide-link { color: white; background: var(--ink); padding-left: 14px; border-radius: 2px; margin-top: 12px; }
+  #navigation .guide-link { color: var(--ink); background: var(--orange); padding-left: 14px; border-radius: 2px; margin-top: 12px; }
   .wordmark { font-size: 25px; }
   .masthead { gap: 12px; }
   .contact-link { font-size: 13px; padding: .83em 1.32em; }

@@ -45,8 +45,9 @@
   .work-modal-close:active { transform: scale(.88); }
   @media (hover: hover) and (pointer: fine) {
     .wordmark:hover img { animation: flag .5s var(--curve); }
-    :is(.pill,.contact-link):hover { background-color: #414648; }
-    .guide-band .pill:hover { color: var(--ink); background: #e0e3e4; }
+    .pill:hover { background-color: #ff9155; }
+    .contact-link:hover { color: var(--ink); background-color: var(--orange); }
+    .contact-link:hover .arrow { color: inherit; }
     .projects button:hover img { transform: scale(1.045); }
     :is(.underlink,.contact-link,.pill,.projects button,.inquiry):hover .arrow { transform: rotate(0deg); }
     .hero-actions .pill:hover .arrow { transform: translateY(4px) rotate(90deg); }
@@ -59,13 +60,13 @@
 
   /* A rule for reading progress and a short slide for menus. */
   .site-header::after {
-    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--ink);
+    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--orange);
     transform-origin: left; transform: scaleX(var(--read,0)); pointer-events: none;
   }
   #navigation > a, .service-menu > a, .directory nav a { position: relative; }
   #navigation > a::before, .service-menu > a::before, .directory nav a::before {
     content: ""; position: absolute; inset: auto 0 -4px; height: 2px;
-    background: var(--ink); transform: scaleX(0); transform-origin: right;
+    background: var(--orange); transform: scaleX(0); transform-origin: right;
     transition: transform .32s var(--curve);
   }
   #navigation a:hover, #navigation a[aria-current] { text-decoration: none; }

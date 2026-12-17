@@ -37,7 +37,7 @@ html:has(.consult-guide[open]) { overflow: hidden; }
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  background: var(--ink);
+  background: var(--orange);
   transform-origin: left;
   transform: scaleX(.333);
 }
@@ -119,14 +119,14 @@ html:has(.consult-guide[open]) { overflow: hidden; }
 .consult-guide-contact {
   flex: 1 1 auto;
   padding: .7rem 1rem;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--orange);
   border-radius: 2px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--orange);
+  color: var(--ink);
   font-weight: 700;
 }
 
-.consult-guide-contact:hover { background: var(--paper); color: var(--ink); }
+.consult-guide-contact:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   .consult-guide[open]::backdrop { animation: guide-dim .2s ease-out; }
