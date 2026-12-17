@@ -1,0 +1,107 @@
+/* Four sheets, two spreads. Printed samples below the images use the
+   colours of each site. Trim only the white margin in the Grit capture. */
+#selected .chapter { margin-bottom: clamp(32px, 4.1vw, 70px); }
+#selected .chapter h2 { align-items: baseline; white-space: nowrap; flex: none; }
+#selected .chapter h2 span {
+  font: 700 clamp(60px, 7.4vw, 125px)/.98 var(--latin);
+  letter-spacing: -.07em;
+  margin-left: -.035em;
+}
+#selected .flight { width: min(34vw, 565px); min-width: 0; }
+#selected .projects {
+  display: grid;
+  grid-template-columns: 39fr 10fr 39fr;
+  gap: min(5.2vw,90px) min(4.7vw,78px);
+}
+#selected .projects button {
+  position: relative;
+  align-self: end;
+}
+#selected .projects button::before {
+  content: "";
+  position: absolute;
+  inset: -12px auto auto -12px;
+  width: 9px;
+  height: 9px;
+  background: var(--cross);
+}
+#selected [data-work-id="marukou"] { grid-column: span 2; --inks: #291a10 0 33%, #936536 33% 67%, #e2d5b9 67% 100%; }
+#selected [data-work-id="sunnyway"] { --inks: #171b33 0 33%, #ff8018 33% 67%, #f8bbc5 67% 100%; }
+#selected [data-work-id="sunnyway-app"] { --inks: #ed685c 0 33%, #ffad73 33% 67%, #f8d3c6 67% 100%; }
+#selected [data-work-id="grit"] { grid-column: span 2; --inks: #222 0 33%, #a49c91 33% 67%, #dedad5 67% 100%; }
+#selected .projects button:nth-child(n+3) { align-self: start; }
+#selected .projects button .screen {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.6;
+}
+#selected .projects [data-work-id="grit"] .screen { aspect-ratio: 1.87; }
+#selected [data-work-id="grit"] img { height: auto; }
+#selected .caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .24em 1em;
+  margin-top: .7em;
+  font-size: clamp(19px, 1.65vw, 27px);
+}
+#selected .caption strong { font-weight: 700; letter-spacing: -.018em; }
+#selected .caption small { grid-column: 1; font-size: clamp(12px,.95vw,15px); }
+#selected .caption .arrow { grid-column: 2; grid-row: 1; margin-right: .13em; }
+#selected .inks {
+  grid-column: 2;
+  grid-row: 2;
+  width: 1.7em;
+  aspect-ratio: 3;
+  background: linear-gradient(to right, var(--inks));
+}
+#selected .project-end { text-align: center; margin-top: clamp(36px,4vw,68px); }
+@media (max-width: 960px) {
+  #selected .flight { width: 27vw; }
+  #selected .flight > path { stroke-width: 1.8; stroke-dasharray: 6 7; }
+}
+@media (max-width: 700px) {
+  #selected .chapter { align-items: center; margin-bottom: 39px; }
+  #selected .chapter h2 span { font-size: clamp(46px,13.2vw,76px); }
+  #selected .flight { width: 25%; }
+  #selected .projects { display: flex; flex-direction: column; gap: 48px; }
+  #selected .projects button { width: 100%; }
+  #selected .projects :is([data-work-id="sunnyway"],[data-work-id="sunnyway-app"]) { width: 88%; }
+  #selected .caption { font-size: clamp(18px,4.9vw,23px); }
+}
+@media (max-width: 520px) {
+  #selected .flight { position: absolute; width: 26vw; bottom: 0; left: max(68px, 19vw); }
+  #selected .flight > path { stroke-width: 2.2; stroke-dasharray: 8 8; }
+}
+/* Flip just one corner, like turning a page. */
+#selected .screen::after {
+  content: "";
+  position: absolute;
+  inset: auto -2px -2px auto;
+  width: 16%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--orange) 49.6%, var(--paper) 50%);
+  transform-origin: bottom right;
+  transform: scale(.32);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #selected .screen::after { transition: transform .42s var(--curve); }
+  #selected button:focus-visible .screen::after { transform: scale(1); }
+  @media (hover: hover) and (pointer: fine) {
+    #selected button:hover .screen::after { transform: scale(1); }
+  }
+  #selected .chapter.in-view .flight g {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: plane-flight 1.25s linear backwards;
+  }
+  #selected .chapter.in-view .flight > path { animation: type .9s .2s ease backwards; }
+  @keyframes plane-flight {
+    from { opacity: 0; transform: translate(-340px, 37px) rotate(13deg) scale(.72); }
+    30% { opacity: 1; transform: translate(-225px, 2px) rotate(8deg) scale(.8); }
+    46% { transform: translate(-170px, 9px) rotate(42deg) scale(.86); }
+    65% { transform: translate(-98px, 25px) rotate(27deg) scale(.92); }
+    82% { transform: translate(-31px, 16px) rotate(-4deg); }
+    to { transform: translate(0, 0) rotate(0); }
+  }
+}

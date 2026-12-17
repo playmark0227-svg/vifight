@@ -7,12 +7,8 @@
   @keyframes flag { from { opacity: 0; scale: .35 1; } }
   @keyframes develop { from { opacity: .1; translate: 0 28px; scale: .975; } }
   @keyframes cascade { from { opacity: 0; translate: 10px -8px; } }
-  @keyframes travel { from { transform: translateX(-25%) skew(-22deg); opacity: .2; } }
   @keyframes spin-in { from { rotate: -130deg; scale: .45; opacity: 0; } }
 
-
-  .hero-text > .location { animation: type .48s ease-out; }
-  .location::before { animation: travel .65s var(--curve) backwards; }
   .hero h1 span { animation: set-line .7s .05s var(--curve) backwards; transform-origin: left bottom; }
   .hero h1 span + span { animation-delay: .14s; }
   .intro { animation: arrive .62s .22s var(--curve) backwards; }
@@ -99,4 +95,49 @@
   .work-modal[open] .work-modal-body { animation: arrive .37s .085s var(--curve) backwards; }
   .work-modal[open] .wm-view > :not([hidden]) { animation: type .26s ease backwards; }
   @keyframes open-case { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+}
+
+/* The logotype is typeset once, from the construction lines outwards. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes transfer { from { transform:translateY(34px) skewY(7deg); opacity:0; } }
+  @keyframes grow { from { transform:scaleX(0); } }
+  @keyframes raise { from { transform:translateY(22%) rotate(-8deg); opacity:0; } }
+  @keyframes dial-in { from { transform:scale(.72) rotate(-60deg); opacity:0; } }
+  @keyframes crosshair { from { transform:rotate(-120deg); } }
+  .type-ink > g { animation:transfer .74s var(--curve) backwards; transform-box:fill-box; transform-origin:bottom left; }
+  .type-ink > :nth-child(2) { animation-delay:60ms; }
+  .type-ink > :nth-child(3) { animation-delay:120ms; }
+  .type-ink > :nth-child(4) { animation-delay:180ms; }
+  .type-ink > :nth-child(5) { animation-delay:240ms; }
+  .type-ink > :nth-child(6) { animation-delay:300ms; }
+  .type-ink > :nth-child(7) { animation-delay:360ms; }
+  .identity .guides { animation:grow .7s var(--curve) backwards; transform-origin:left; }
+  .identity .pins > :last-child { animation:crosshair 1.24s var(--curve); transform-origin:463px 131px; }
+  .colophon::after { animation:grow 1.15s .28s var(--curve) backwards; transform-origin:left; }
+  .jetstreams { animation:grow 1.1s var(--curve) backwards; transform-origin:right; }
+  .sky .dial { transform-origin:423px 341px; }
+  .sky .dial > g { transform-origin:423px 341px; animation:dial-in 1.24s var(--curve) backwards; }
+  .sky .glide { transform-origin:360px 401px; }
+  .sky .wing-a { transform-origin:343px 383px; }
+  .sky .wing-b { transform-origin:294px 412px; }
+  .sky .tail { transform-origin:463px 392px; }
+  .takeoff span { animation:spin-in .62s .46s var(--curve) backwards; }
+  .takeoff svg { transition:transform .55s var(--curve); }
+  .in-flight .takeoff svg { display:none; }
+  .in-flight .takeoff span::before { content:""; width:12px; height:12px; background:currentColor; }
+  .in-view .sunset, .in-view .return use { animation:raise 1s var(--curve) backwards; transform-origin:center; }
+  .in-view .return use { animation-delay:.12s; }
+  .portrait.in-view figcaption { animation:slide-in .6s .33s var(--curve) backwards; }
+  .client h2.in-view use { animation:cascade .65s var(--curve) backwards; }
+  .client h2.in-view use + use { animation-delay:.15s; }
+  @media (hover:hover) and (pointer:fine) {
+    .takeoff:hover span { color:white; background:var(--ink); border-color:var(--ink); }
+    .takeoff:hover svg { transform:rotate(-70deg); }
+    .inquiry .return { transition:transform .9s var(--curve); }
+    .inquiry:hover .return { transform:translate(2.5%, 0); }
+    .inquiry .return use { transition:translate .7s var(--curve); }
+    .inquiry:hover .return use { translate:-18px -8px; }
+    .portrait img { transition:filter .55s; }
+    .portrait:hover img { filter:grayscale(0); }
+  }
 }
