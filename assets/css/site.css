@@ -57,7 +57,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
-  background: rgb(255 255 255 / .98);
+  background: var(--orange);
   border-bottom: 1px solid transparent;
   transition: border-color .25s;
 }
@@ -73,7 +73,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
 }
 #navigation, .service-menu { display: flex; align-items: center; }
 #navigation { gap: clamp(18px, 2.46vw, 48px); }
-#navigation a:hover, #navigation a[aria-current] { text-decoration: underline var(--orange) 2px; text-underline-offset: 7px; }
+#navigation a:hover, #navigation a[aria-current] { text-decoration: underline var(--ink) 2px; text-underline-offset: 7px; }
 .service-menu { position: relative; }
 .service-toggle { width: 30px; height: 42px; margin-right: -8px; }
 .service-toggle::before { content: "+"; display: inline-block; font: 400 19px/1 var(--latin); transition: transform .32s; }
@@ -93,7 +93,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
 }
 .wordmark img { width: 1.14em; }
 .nav-logo { margin-right: auto; }
-.site-header.scrolled { border-color: var(--line); }
+.site-header.scrolled { border-color: var(--ink); }
 .contact-link, .pill, .underlink {
   display: inline-flex; align-items: center; justify-content: center; gap: 1.45em;
   font-weight: 900; line-height: 1.5; white-space: nowrap;
@@ -123,13 +123,14 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
-  background: var(--grid), #fafbfb;
-  border-block: 1px solid var(--line);
+  background: var(--orange);
+  border-bottom: 1px solid var(--ink);
   pointer-events: none;
 }
 .draft-grid::before {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to right,#fafbfb7a,transparent 76%);
+  background: var(--grid);
+  mask-image: linear-gradient(155deg, transparent 8%, black 85%);
 }
 .hero::before, .hero::after {
   content: "";
@@ -148,7 +149,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
 }
 .location::before {
   content: ""; width: 2.45em; height: 1em;
-  color: var(--orange);
+  color: white;
   background: repeating-linear-gradient(120deg,transparent 0 2.6px,currentColor 2.6px 3.6px,transparent 3.6px 5px);
 }
 .hero h1 {
@@ -156,20 +157,25 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   font-size: clamp(33px, 4.16vw, 70px); letter-spacing: -.035em; line-height: 1.31;
 }
 .hero h1 span { display: block; white-space: nowrap; }
-.hero h1 em { font-style: normal; color: var(--orange); }
+.hero h1 em { font-style: normal; color: white; }
 .hero h1 b { font: 700 1.14em/.9 var(--latin); letter-spacing: -.045em; margin-right: .095em; }
 .intro { font-size: clamp(15px,1.1vw,17px); letter-spacing: .025em; line-height: 1.95; font-weight: 500; }
 .hero-actions { display: flex; align-items: center; gap: min(2.6vw,42px); margin-top: clamp(26px,2.45vw,42px); }
+.hero-actions .pill {
+  background: white;
+  box-shadow: inset 0 0 0 1.5px var(--ink), 4px 4px 0 var(--ink);
+}
+.hero-actions .underlink:hover { color: var(--ink); border-color: white; }
 .hero-actions .pill .arrow { transform: rotate(90deg); }
 .sculpture { position: relative; }
 .projection { display: block; width: 100%; height: auto; font-family: var(--mono); }
 .turn { position: absolute; inset: 0; width: 100%; height: 100%; }
 .turn span {
   position: absolute; right: 0; bottom: 1.5%; display: grid; place-items: center;
-  width: clamp(36px,3vw,46px); aspect-ratio: 1; border: 1px solid #8c9091; background: #fff;
+  width: clamp(36px,3vw,46px); aspect-ratio: 1; border: 1px solid var(--ink); background: white;
   border-radius: 50%;
 }
-.turn:hover span { border-color: var(--orange); color: var(--ink); background: var(--orange); }
+.turn:hover span { color: white; background: var(--ink); }
 
 /* A selection of sites and apps */
 .highlights { padding: clamp(48px,4.7vw,82px) 0 var(--section-gap); }
@@ -236,7 +242,12 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
 .studio-copy h2 { font-size: clamp(24px,2.5vw,40px); letter-spacing: -.03em; margin-bottom: .74em; }
 .studio-copy p { margin-top: 1em; font-size: clamp(15px,1.09vw,17px); }
 .studio-copy a { margin-top: 1.5em; }
-.inquiry { display: block; background: var(--grid), var(--soft); border-block: 1px solid var(--line); }
+.inquiry {
+  display: block; color: white;
+  background: linear-gradient(to right,#ffffff09 1px,transparent 1px) center / 28px 28px,
+              linear-gradient(to bottom,#ffffff09 1px,transparent 1px) center / 28px 28px,
+              var(--ink);
+}
 .inquiry .frame { display: flex; align-items: center; justify-content: space-between; padding-block: clamp(55px,7vw,120px); }
 .inquiry h2 { font-size: min(3.5vw,58px); letter-spacing: -.04em; }
 .inquiry p { margin-top: 1em; font-size: clamp(14px,1.06vw,17px); font-weight: 700; }

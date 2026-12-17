@@ -59,8 +59,8 @@ body.works-page ::selection {
   justify-content: space-between;
   height: var(--header-height);
   padding-inline: var(--gutter);
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+  background: var(--orange);
+  border-bottom: 1px solid var(--ink);
 }
 
 .gallery-logo {
@@ -89,7 +89,10 @@ body.works-page ::selection {
   min-height: 44px;
 }
 
-.gallery-header nav a:not(.gallery-contact):hover,
+.gallery-header nav a:not(.gallery-contact):hover {
+  text-decoration: underline 2px var(--ink);
+  text-underline-offset: 6px;
+}
 .gallery-footer nav a:hover {
   text-decoration: underline 2px var(--orange);
   text-underline-offset: 6px;
@@ -109,7 +112,8 @@ body a.gallery-contact {
   transition: transform .22s var(--gallery-ease);
 }
 
-body .gallery-cta .gallery-contact, body a.gallery-contact:hover { background: var(--orange); color: var(--ink); }
+body .gallery-header a.gallery-contact:hover { background: white; color: var(--ink); }
+body .gallery-cta .gallery-contact { background: var(--orange); color: var(--ink); }
 body .gallery-cta .gallery-contact:hover { background: #ff9155; }
 
 /* Section title and project navigation */

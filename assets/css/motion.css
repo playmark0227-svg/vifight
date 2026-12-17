@@ -46,12 +46,13 @@
   @media (hover: hover) and (pointer: fine) {
     .wordmark:hover img { animation: flag .5s var(--curve); }
     .pill:hover { background-color: #ff9155; }
-    .contact-link:hover { color: var(--ink); background-color: var(--orange); }
+    .contact-link:hover { color: var(--ink); background-color: white; }
+    .hero-actions .pill:hover { background-color: var(--ink); color: white; box-shadow: 4px 4px 0 white; }
     .contact-link:hover .arrow { color: inherit; }
     .projects button:hover img { transform: scale(1.045); }
     :is(.underlink,.contact-link,.pill,.projects button,.inquiry):hover .arrow { transform: rotate(0deg); }
     .hero-actions .pill:hover .arrow { transform: translateY(4px) rotate(90deg); }
-    .inquiry:hover { background-color: #edefef; }
+    .inquiry:hover { background-color: #282b2c; }
     .work-modal-close:hover { transform: rotate(90deg); }
     .tab-pager a .arrow { transition: translate .32s var(--curve); }
     .tab-pager a:first-child:hover .arrow { translate: -6px; }
@@ -60,20 +61,20 @@
 
   /* A rule for reading progress and a short slide for menus. */
   .site-header::after {
-    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--orange);
+    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--ink);
     transform-origin: left; transform: scaleX(var(--read,0)); pointer-events: none;
   }
   #navigation > a, .service-menu > a, .directory nav a { position: relative; }
   #navigation > a::before, .service-menu > a::before, .directory nav a::before {
     content: ""; position: absolute; inset: auto 0 -4px; height: 2px;
-    background: var(--orange); transform: scaleX(0); transform-origin: right;
+    background: currentColor; transform: scaleX(0); transform-origin: right;
     transition: transform .32s var(--curve);
   }
   #navigation a:hover, #navigation a[aria-current] { text-decoration: none; }
   #navigation > a:is(:hover,:focus-visible,[aria-current])::before,
   .service-menu > a:is(:hover,:focus-visible,[aria-current])::before,
   .directory nav a:is(:hover,:focus-visible)::before { transform: scaleX(1); transform-origin: left; }
-  .directory nav a::before { bottom: .25em; height: 1px; }
+  .directory nav a::before { bottom: .25em; height: 1px; background: var(--orange); }
   #service-links:not([hidden]) { transform-origin: top; animation: dropdown .27s var(--curve) backwards; }
   #service-links a:hover .arrow { transform: translateX(5px); }
   #service-links .arrow { transition: transform .3s var(--curve); }

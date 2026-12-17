@@ -36,8 +36,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   position: sticky;
   top: 0;
   z-index: 1;
-  background: rgb(255 255 255 / .98);
-  border-bottom: 1px solid var(--line);
+  background: var(--orange);
+  border-bottom: 1px solid var(--ink);
 }
 .legal-header-inner,
 .legal-footer-inner,
@@ -63,7 +63,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   white-space: nowrap;
 }
 .legal-logo img { width: 1.14em; height: auto; }
-.legal-back:hover,
+.legal-back:hover { text-decoration: underline 2px var(--ink); }
 .legal-footer nav a:is(:hover, [aria-current]) {
   text-decoration: underline 2px var(--orange);
 }
@@ -76,7 +76,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   font-weight: 700;
   line-height: 1.5;
 }
-.contact-link:hover, .notfound-btn { background: var(--orange); color: var(--ink); }
+.contact-link:hover { background: white; color: var(--ink); }
+.notfound-btn { background: var(--orange); color: var(--ink); }
 .notfound-btn:hover { background: #ff9155; }
 
 /* Policies */
