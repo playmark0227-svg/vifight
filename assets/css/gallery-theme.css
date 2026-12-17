@@ -63,11 +63,16 @@ body.works-page ::selection {
   border-bottom: 1px solid var(--line);
 }
 
-.gallery-logo img {
-  display: block;
-  width: 170px;
-  height: auto;
+.gallery-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  color: var(--ink);
+  font: 800 31px/1 var(--font-en);
+  letter-spacing: -.055em;
+  white-space: nowrap;
 }
+.gallery-logo img { width: 1.14em; height: auto; }
 
 .gallery-header nav,
 .gallery-header nav a {
@@ -85,7 +90,7 @@ body.works-page ::selection {
 }
 
 .gallery-header nav a:not(.gallery-contact):hover,
-.gallery-footer a:hover {
+.gallery-footer nav a:hover {
   text-decoration: underline 2px var(--accent);
   text-underline-offset: 6px;
 }
@@ -102,7 +107,8 @@ body.works-page ::selection {
   transition: transform .22s var(--gallery-ease);
 }
 
-.gallery-contact:hover { background: #ff8a52; }
+.gallery-header .gallery-contact { border-radius: 99px; color: white; background: var(--ink); }
+.gallery-contact:hover { background: #ff8a52; color: var(--ink); }
 
 /* Section title and project navigation */
 .gallery-hero {
@@ -385,7 +391,7 @@ body.pf-page a.pf-m-btn:hover {
 
 @media (max-width: 700px) {
   :root { --header-height: 68px; --gutter: max(16px, 4vw); }
-  .gallery-logo img { width: 136px; }
+  .gallery-logo { font-size: 26px; }
   .gallery-header nav { gap: 9px; }
   .gallery-header nav a { font-size: 12px; min-height: 42px; }
   .gallery-header .gallery-contact { padding: 0 12px; }
@@ -393,8 +399,8 @@ body.pf-page a.pf-m-btn:hover {
     order: 1;
     justify-content: center;
     width: 42px;
-    background: var(--accent);
-    border-radius: 9px;
+    background: var(--paper);
+    border-radius: 50%;
   }
   .gallery-home span { display: none; }
   .gallery-hero { padding-block: 36px 30px; }

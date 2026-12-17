@@ -11,8 +11,6 @@ const defaultTitle = document.title;
 const serviceToggle = document.querySelector('.service-toggle');
 const serviceLinks = document.getElementById('service-links');
 const serviceMenu = serviceToggle.parentElement;
-const floatingGuide = document.querySelector('.guide-float');
-const hero = document.getElementById('hero');
 
 function setServices(open) {
   serviceToggle.setAttribute('aria-expanded', String(open));
@@ -55,10 +53,7 @@ header.addEventListener('focusout', event => {
 window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
 
 function updateHeader() {
-  if (!home.classList.contains('is-active')) return;
-  const bottom = hero.getBoundingClientRect().bottom;
-  floatingGuide.classList.toggle('compact', window.scrollY > 100 || window.innerHeight < 610);
-  floatingGuide.hidden = bottom < Math.min(hero.offsetHeight * .77, window.innerHeight * .67);
+  header.classList.toggle('scrolled', window.scrollY > 12);
 }
 
 function showPage(hash, initial = false) {
@@ -77,7 +72,9 @@ function showPage(hash, initial = false) {
   document.title = page === home ? defaultTitle : page.querySelector('h2 span').textContent + '｜ViFight';
   if (!initial) views.focus({ preventScroll: true });
   if (target?.matches('[tabindex="-1"]') && target.closest('.view')) {
-    target.scrollIntoView();
+    if (target.matches('details')) target.open = true;
+    const smooth = !initial && page === home && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
     target.focus({ preventScroll: true });
   } else if (!initial || page !== home) {
     window.scrollTo(0, 0);
@@ -521,69 +518,4 @@ workModal.addEventListener('close', () => {
       if (taps >= 5) { taps = 0; trigger(); }
     });
   }
-})();
-
-// The two project rails use native scrolling, including touch and keyboard.
-(() => {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const rail of document.querySelectorAll('.rail')) {
-    const track = rail.querySelector('.track');
-    const control = rail.querySelector('.playback');
-    let timer;
-    let onScreen = false;
-    let paused = motion.matches;
-    let hovering = false;
-
-    function schedule() {
-      clearTimeout(timer);
-      if (paused || hovering || !onScreen || document.hidden ||
-          track.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
-      timer = setTimeout(() => move(1), 5600);
-    }
-    function move(direction) {
-      const max = track.scrollWidth - track.clientWidth;
-      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
-      const x = track.scrollLeft;
-      let left = x + step * direction;
-      if (direction === 1 && x >= max - 2) left = 0;
-      if (direction === -1 && x <= 2) left = max;
-      track.scrollTo({ left, behavior: motion.matches ? 'auto' : 'smooth' });
-      schedule();
-    }
-    function setPaused(value) {
-      paused = value;
-      control.classList.toggle('paused', paused);
-      control.setAttribute('aria-label', paused ? '自動送りを再生' : '自動送りを停止');
-      schedule();
-    }
-    control.addEventListener('click', () => setPaused(!paused));
-    rail.querySelector('.prev').addEventListener('click', () => move(-1));
-    rail.querySelector('.next').addEventListener('click', () => move(1));
-    track.addEventListener('pointerenter', event => {
-      hovering = event.pointerType === 'mouse';
-      schedule();
-    });
-    track.addEventListener('pointerleave', () => { hovering = false; schedule(); });
-    track.addEventListener('focusin', schedule);
-    track.addEventListener('focusout', () => queueMicrotask(schedule));
-    track.addEventListener('scroll', schedule, { passive: true });
-    document.addEventListener('visibilitychange', schedule);
-    document.addEventListener('close', schedule, true);
-    motion.addEventListener('change', () => setPaused(motion.matches));
-    setPaused(paused);
-    new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      schedule();
-    }).observe(track);
-  }
-
-  const diagram = [...document.querySelectorAll('.service-map a')];
-  function highlight(id) {
-    for (const link of diagram) link.classList.toggle('current', link.hash === '#' + id);
-  }
-  highlight('offer-web');
-  const activeService = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) highlight(entry.target.id);
-  }, { rootMargin: '-25% 0px -58% 0px' });
-  document.querySelectorAll('.departments article').forEach(el => activeService.observe(el));
 })();

@@ -86,7 +86,7 @@
   padding: 1rem clamp(1rem, 2vw, 2rem);
   background: var(--orange);
   color: var(--ink);
-  border-radius: 9px;
+  border-radius: 99px;
   font-size: clamp(1rem, 1.45vw, 1.25rem);
   font-weight: 700;
   line-height: 1.5;
