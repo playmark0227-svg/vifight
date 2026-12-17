@@ -19,7 +19,7 @@
   <meta property="og:description" content="北海道の中標津町と札幌市を拠点に、ホームページ制作、システム・アプリ開発、SNS運用、生成AI研修を行っています。制作実績や料金、ご依頼の流れをご覧いただけます。初回相談とお見積もりは無料です。">
   <meta property="og:url" content="https://vifight.com/">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://vifight.com/assets/images/hero/flight.jpg">
+  <meta property="og:image" content="https://vifight.com/assets/images/hero/vf01-share.jpg">
   <meta property="og:image:alt" content="ViFight｜会社の顔も、仕事のしくみも。">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,14 +28,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ViFight（ヴィファイト）｜北海道・中標津と札幌のWeb制作・システム開発">
   <meta name="twitter:description" content="北海道の中標津町と札幌市を拠点に、ホームページ制作、システム・アプリ開発、SNS運用、生成AI研修を行っています。制作実績や料金、ご依頼の流れをご覧いただけます。初回相談とお見積もりは無料です。">
-  <meta name="twitter:image" content="https://vifight.com/assets/images/hero/flight.jpg">
+  <meta name="twitter:image" content="https://vifight.com/assets/images/hero/vf01-share.jpg">
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261217f">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261217g">
   <link rel="stylesheet" href="assets/css/details.css?v=20261217d">
   <link rel="stylesheet" href="assets/css/guide.css?v=20261217d">
-  <link rel="stylesheet" href="assets/css/motion.css?v=20261217f">
-  <link rel="stylesheet" href="assets/css/flight.css?v=20261217f">
-  <link rel="stylesheet" href="assets/css/exhibits.css?v=20261217f">
+  <link rel="stylesheet" href="assets/css/motion.css?v=20261217g">
+  <link rel="stylesheet" href="assets/css/machinery.css?v=20261217g">
+  <link rel="stylesheet" href="assets/css/exhibits.css?v=20261217g">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
@@ -50,7 +50,8 @@
   </noscript>
   <script src="assets/js/main.js?v=20261217c" defer></script>
   <script src="assets/js/guide.js?v=20261217c" defer></script>
-  <script src="assets/js/motion.js?v=20261217f" defer></script>
+  <script src="assets/js/motion.js?v=20261217g" defer></script>
+  <script src="assets/js/assembly.js?v=20261217g" defer></script>
 
   <!-- Web app manifest -->
   <link rel="manifest" href="site.webmanifest?v=20261217d">
@@ -237,14 +238,31 @@
       <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-53)">
         <path d="M0 0V4" stroke="white" stroke-width="1.6"/>
       </pattern>
-      <g id="register">
-        <circle cx="146" cy="102" r="78" fill="var(--orange)"/>
-        <g fill="none" stroke="currentColor" stroke-width=".8">
-          <circle cx="146" cy="102" r="89"/>
-          <circle cx="146" cy="102" r="69" stroke-dasharray="1 4"/>
-          <path d="M-30 102H323M146 0V212M40 24H256M40 180H256M68 9V199M224 9V199" opacity=".42"/>
-          <path d="M62 24h12m-6-6v12M218 180h12m-6-6v12M62 180h12m-6-6v12M218 24h12m-6-6v12"/>
-        </g>
+      <g id="register" fill="none" stroke="currentColor">
+        <path d="M8 28H284M8 176H284M28 7V197M264 7V197M146 0V204M0 102H292" stroke-width=".7" opacity=".45" stroke-dasharray="20 4 2 4"/>
+        <path d="M18 28H38M28 18V38M254 28H274M264 18V38M18 176H38M28 166V186M254 176H274M264 166V186" stroke-width="1.8"/>
+        <path d="M35 170 252 34M35 34 252 170" stroke-width=".7" opacity=".42" stroke-dasharray="3 5"/>
+        <path d="M14 48V156M278 48V156" stroke-width="6" stroke-dasharray="1 5"/>
+        <path d="M11 48h10m-10 108h10M271 48h10m-10 108h10" stroke-width="1.3"/>
+      </g>
+      <g id="vf-bolt">
+        <path d="M-8 0-4-7H4L8 0 4 7H-4Z" fill="white" stroke="currentColor" stroke-width="1.5"/>
+        <circle r="4.8" fill="currentColor" stroke="none"/>
+        <path d="m-2.5 2.5 5-5" fill="none" stroke="white" stroke-width="1.5"/>
+      </g>
+      <g id="vf-chip" stroke="currentColor" stroke-width="2">
+        <path d="M37 50 255 50V61L157 106H135L37 61Z" fill="currentColor"/>
+        <path d="M37 50 135 95V106L37 61Z" fill="white"/>
+        <path d="M37 50 135 95V106L37 61Z" fill="url(#hatch)"/>
+        <path d="M37 44 135 0H157L255 44V50L157 95H135L37 50Z"/>
+        <path d="M137 98H155" stroke="white" stroke-width="1.6"/>
+        <path d="m50 47 89-40h14l89 40-89 41h-14Z" fill="none" stroke-width="1.5"/>
+      </g>
+      <g id="vf-roller" stroke="currentColor">
+        <circle r="17" fill="white" stroke-width="2"/>
+        <circle r="12" fill="none" stroke-width="6" stroke-dasharray="3.7 3.84"/>
+        <circle r="8" fill="var(--orange)" stroke-width="1.7"/>
+        <circle r="3" fill="currentColor" stroke="none"/>
       </g>
     </defs>
   </svg>
@@ -271,7 +289,7 @@
                 <path d="m75 114 27 76" stroke="var(--orange)" stroke-width="3"/>
               </g>
               <g><path d="M162 73H204V189H162Z"/><circle cx="183" cy="36" r="23.5"/></g>
-              <g><path d="M217 20H341V58H261V91H326V128H261V189H217Z"/></g>
+              <g><path d="M217 20H341L330 58H261V91H326L316 128H261V189H217Z"/></g>
               <g><path d="M348 73H390V189H348Z"/><circle cx="369" cy="36" r="23.5"/></g>
               <g>
                 <path fill-rule="evenodd" d="M493 73H533V178C533 220 504 241 462 241C435 241 414 232 400 216L424 192C435 203 446 209 462 209C481 209 493 199 493 182V174C485 184 472 189 456 189C423 189 398 164 398 129C398 95 423 70 456 70C472 70 485 76 493 86ZM494 129C494 113 483 103 467 103C452 103 441 114 441 129C441 144 452 156 467 156C483 156 494 145 494 129Z"/>
@@ -286,95 +304,65 @@
             </g>
           </svg>
         </div>
-        <div class="aviary">
-          <svg class="sky" viewBox="0 0 820 680" width="820" height="680" fill="none" aria-hidden="true">
-            <defs>
-              <path id="orbit" d="M148 341a275 275 0 1 1 550 0a275 275 0 1 1 -550 0"/>
-            </defs>
-            <g class="dial">
-              <circle class="sun" cx="423" cy="341" r="253" fill="#fffcf4"/>
-              <g stroke="currentColor" stroke-width="1">
-                <g opacity=".48">
-                  <circle cx="423" cy="341" r="303"/>
-                  <circle cx="423" cy="341" r="267"/>
-                  <circle cx="423" cy="341" r="220" stroke-dasharray="1 6" stroke-width="2"/>
-                  <path d="M41 341H820M423 3V678M85 88H787M86 594H750M170 47V641M676 34V635" stroke-dasharray="45 5 3 5"/>
-                  <path d="M62 602 809 61M182 2 625 653M792 535 73 157M38 440 818 237"/>
+        <div class="machine">
+          <div class="rig">
+            <svg class="caliper" viewBox="0 0 960 900" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+              <defs>
+                <path id="datum" d="M-12 0H12M0 -12V12" stroke-width="1.5"/>
+                <path id="division" d="M480 60V81" stroke-width="3"/>
+                <g id="sector">
+                  <use href="#division"/>
+                  <use href="#division" transform="rotate(15 480 452)"/>
+                  <use href="#division" transform="rotate(30 480 452)"/>
+                  <use href="#division" transform="rotate(45 480 452)"/>
+                  <use href="#division" transform="rotate(60 480 452)"/>
+                  <use href="#division" transform="rotate(75 480 452)"/>
                 </g>
-                <circle cx="423" cy="341" r="289" stroke-width="9" stroke-dasharray="1 6.094"/>
-                <g class="marks">
-                  <path d="M412 38h22M423 27v22M412 644h22M423 633v22M110 341h20M120 331v20M716 341h20M726 331v20"/>
-                  <path d="M161 88h18M170 79v18M667 88h18M676 79v18M161 594h18M170 585v18M667 594h18M676 585v18"/>
-                  <circle cx="423" cy="341" r="253"/>
-                </g>
+              </defs>
+              <g opacity=".58">
+                <path d="M98 23V859M866 23V854M46 99H925M36 811H914"/>
+                <path d="M474 8V874M22 452H939M117 26 877 883M9 744 932 139" stroke-dasharray="32 5 3 5"/>
+                <path d="M23 194 942 359M60 54 559 867M94 815 692 21M46 279 942 436"/>
+                <circle cx="480" cy="452" r="306" stroke-dasharray="6 6"/>
+                <circle cx="480" cy="452" r="362"/>
+                <circle cx="480" cy="452" r="405"/>
               </g>
-              <g fill="currentColor">
-                <path d="M423 73l-6-12h12zM423 607l-6 12h12zM689 341l12 -6v12zM157 341l-12 -6v12z"/>
-                <text class="ring-label" letter-spacing="2.1"><textPath href="#orbit" startOffset="6%">NAKASHIBETSU</textPath></text>
-                <text class="ring-label" letter-spacing="2.1"><textPath href="#orbit" startOffset="29%">SAPPORO</textPath></text>
+              <g stroke-width="1.7">
+                <use href="#datum" x="98" y="99"/><use href="#datum" x="866" y="99"/>
+                <use href="#datum" x="98" y="811"/><use href="#datum" x="866" y="811"/>
+                <path d="M98 113v-14h14m740 0h14v14M98 796v15h14m754-14v14h-14"/>
               </g>
-            </g>
-            <g class="jetstreams" stroke="currentColor" stroke-width="1.1">
-              <path d="M76 541c260 126 400 6 597-60 73-25 93-31 135-37"/>
-              <path d="M76 551c256 122 425 5 600-62 72-28 100-32 132-36" stroke-dasharray="4 6"/>
-              <path d="M4 476c202 102 418 78 656 22 63-14 111-18 148-16" stroke-dasharray="3 7"/>
-              <circle cx="271" cy="584" r="4" fill="currentColor"/>
-              <circle cx="76" cy="541" r="4" fill="var(--orange)"/>
-            </g>
-            <g class="glide">
-              <g id="tancho" class="bird" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
-                <!-- Far wing -->
-                <g class="wing-a">
-                  <path fill="currentColor" d="M343 397 225 20 394 180 500 381Z"/>
-                  <path fill="white" d="M343 397 225 20 356 187Z"/>
-                  <path fill="url(#hatch)" stroke="none" d="M343 397 225 20 316 209Z"/>
-                  <path fill="white" d="M343 397 356 187 449 388Z"/>
-                  <path fill="url(#fine)" stroke="none" d="M225 20 356 187 394 180Z"/>
-                  <path d="M245 49 369 185 443 327M275 76 380 183 451 316" stroke="white" stroke-width="1"/>
-                  <path d="M356 187 394 180M316 209 356 187" fill="none"/>
-                  <path fill="currentColor" d="M343 395 356 187 376 399Z"/>
-                </g>
-                <!-- Legs, tail and keel -->
-                <g class="tail">
-                  <path fill="currentColor" d="M470 399 728 453 760 457 727 457 747 466 716 457 469 408ZM491 389 756 424 792 428 761 429 784 436 755 430 479 395Z"/>
-                  <path fill="white" d="M385 375 655 327 515 396 621 397 429 439Z"/>
-                  <path fill="currentColor" d="M472 412 655 327 574 385Z"/>
-                  <path fill="url(#hatch)" d="M456 403 587 378 557 406Z"/>
-                </g>
-                <path fill="white" d="M261 363 366 333 588 380 454 440 368 449 294 412Z"/>
-                <path fill="url(#hatch)" d="M294 412 407 408 553 395 454 440 368 449Z"/>
-                <path fill="currentColor" d="M368 449 407 408 553 395Z"/>
-                <path fill="white" d="M294 412 366 333 407 408Z"/>
-                <!-- Neck, cheek, lacquer-red crown and two slivers of beak -->
-                <g class="neck">
-                  <path fill="currentColor" d="M90 288 116 268 149 273 306 360 294 412 254 376 145 309 111 307Z"/>
-                  <path fill="white" d="M112 268 151 267 306 348 366 333 294 412 289 364 141 286 93 288Z"/>
-                  <path fill="url(#hatch)" stroke="none" d="M151 267 306 348 289 364Z"/>
-                  <path fill="#f44712" d="M93 287 111 264 143 260 160 272 117 278Z"/>
-                  <path fill="#fffaf1" d="M4 321 98 286 118 294Z"/>
-                  <path fill="currentColor" d="M4 321 118 294 111 307Z"/>
-                  <path d="M127 296 160 304 235 351" stroke="white" stroke-width="1.4"/>
-                  <circle cx="120" cy="286" r="5" fill="white"/>
-                </g>
-                <!-- Near wing, alternating folded faces -->
-                <g class="wing-b">
-                  <path fill="white" d="M294 412 465 177 783 23 593 341 487 405Z"/>
-                  <path fill="url(#hatch)" d="M294 412 465 177 783 23 491 220Z"/>
-                  <path fill="white" d="M294 412 491 220 783 23 507 261Z"/>
-                  <path fill="white" d="M294 412 507 261 783 23 527 291Z"/>
-                  <path fill="currentColor" d="M294 412 527 291 783 23 584 353 490 405Z"/>
-                  <path fill="url(#fine)" stroke="none" d="M294 412 527 291 783 23 548 320Z"/>
-                  <path d="M328 405 548 320 776 32M352 406 569 341 767 48M388 407 591 348" stroke="white" stroke-width="1.6"/>
-                  <path fill="white" d="M294 412 574 349 476 407Z"/>
-                  <path fill="url(#hatch)" d="M294 412 574 349 514 378Z"/>
-                  <path d="M466 178 527 291M492 219 548 320" stroke-width="1"/>
-                </g>
+              <g class="scale-ring">
+                <circle cx="480" cy="452" r="385" stroke-dasharray="1.45 8.63" stroke-width="10"/>
+                <use href="#sector"/><use href="#sector" transform="rotate(90 480 452)"/>
+                <use href="#sector" transform="rotate(180 480 452)"/><use href="#sector" transform="rotate(270 480 452)"/>
+                <path d="M202 742A402 402 0 0 1 87 528M600 69a402 402 0 0 1 210 154" stroke-width="7"/>
               </g>
-            </g>
-          </svg>
-          <button class="takeoff" type="button" aria-label="タンチョウを羽ばたかせる" hidden>
-            <span aria-hidden="true"><svg viewBox="0 0 26 26" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10a8.8 8.8 0 1 1 .4 6M4 4v6.5h6.5"/></svg></span>
-          </button>
+              <path d="M154 548 84 635H13M521 780l75 48h167M826 616l60 45h56" stroke-width="1.7"/>
+              <path d="M474 49v-12h3V20h-6v17h3M474 40l-8-12h16Z" fill="currentColor"/>
+              <g stroke="none" fill="currentColor">
+                <text x="868" y="77" text-anchor="end" font-weight="bold">VF–01</text>
+                <text x="15" y="666">X</text>
+                <text x="938" y="691" text-anchor="end">Y</text>
+                <path d="M8 630h10v10H8zm931 26h10v10h-10zM756 821h13v13h-13z"/>
+              </g>
+            </svg>
+            <img class="assembled" src="assets/images/hero/vf01.webp" width="1600" height="1500" alt="黒い金属とシリンダーで組んだViFightのV" fetchpriority="high">
+            <canvas width="800" height="750" class="cutaway" aria-hidden="true" hidden></canvas>
+          </div>
+        </div>
+        <div class="colophon">
+          <span lang="en">Web Design &amp; Development</span>
+          <span lang="en">Hokkaido, Japan</span>
+          <div class="bench" hidden>
+            <button type="button" class="couple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="20" height="20" aria-hidden="true">
+                <path d="M7 3H3v4M17 3h4v4M7 21H3v-4m14 4h4v-4M7 7l10 10m0-10L7 17"/>
+              </svg>
+              <span>Vを分解</span>
+            </button>
+            <input type="range" aria-label="Vの分解の度合い" value="0" min="0" max="35" step="1">
+          </div>
         </div>
         <div class="hero-text">
           <h1><span>会社の顔も、</span><span>仕事のしくみも<em>。</em></span></h1>
@@ -384,49 +372,108 @@
             <a class="underlink" href="#contact">無料で相談する<span class="arrow" aria-hidden="true"></span></a>
           </div>
         </div>
-        <div class="colophon" aria-hidden="true">
-          <span lang="en">Web Design &amp; Development</span>
-          <span lang="en">Hokkaido, Japan</span>
-        </div>
       </section>
 
       <section id="selected" class="frame highlights" tabindex="-1">
         <div class="chapter" data-reveal>
           <h2><span lang="en">Works</span>制作実績</h2>
-          <svg class="flight" viewBox="0 0 420 100" fill="none" aria-hidden="true">
-            <path d="M3 81C84 80 170 5 197 26C221 45 153 95 148 63C141 21 240 134 346 45" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5"/>
-            <g>
-              <path fill="var(--orange)" d="M338 27 417 3 381 71 365 44Z"/>
-              <path fill="currentColor" d="M358 40 417 3 365 44 362 61Z"/>
-              <path fill="var(--accent)" d="M362 61 365 44 372 55Z"/>
+          <svg class="exploded" viewBox="0 0 460 136" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+              <path id="vf-plate" d="M0 16 27 11 50 73 75 2 103 -3 65 102 37 107Z"/>
+              <path id="vf-depth" d="M27 11 38 13 56 59 50 73ZM103 -3 114 -1 76 104 48 109 37 107 65 102Z"/>
+              <g id="vf-bores">
+                <ellipse cx="16" cy="25" rx="5.8" ry="6.4"/>
+                <ellipse cx="86" cy="12" rx="5.8" ry="6.4"/>
+                <ellipse cx="51" cy="93" rx="5.8" ry="6.4"/>
+              </g>
+              <g id="vf-ribs" stroke-width="2.6">
+                <path d="M15 39 30 36M17 44 32 41M19 49 34 46M21 54 36 51M23 59 38 56M25 64 40 61"/>
+                <path d="M74 27 89 24M72 32 87 29M70 37 85 34M68 42 83 39M66 47 81 44M64 52 79 49"/>
+              </g>
+              <g id="vf-retainer">
+                <path d="M5 -4H36L42 -1V2L36 4H5Z" fill="white"/>
+                <path d="M10 2H39M12 -4 15 4M16 -4 19 4M20 -4 23 4M24 -4 27 4M28 -4 31 4M32 -4 35 4"/>
+                <path d="M0 -9H8Q15 0 8 9H0Z" fill="currentColor"/>
+                <ellipse rx="6.5" ry="9" fill="white"/>
+                <path d="M0 -5 3 -3V3L0 5 -3 3V-3Z" fill="currentColor"/>
+              </g>
+            </defs>
+            <g class="axes" stroke-width=".85">
+              <path d="M1 32H453M68 19H457M32 100H448M4 67H457" stroke-dasharray="15 4 2 4"/>
+              <path d="M84 2V126M385 2V126M84 122H385"/>
+              <path fill="currentColor" d="M84 122 96 120V124ZM385 122 373 120V124Z"/>
+              <path d="M103 119V125M163 119V125M223 119V125M283 119V125M343 119V125"/>
+              <path d="M84 129H385" stroke-dasharray="1 4" stroke-width="4"/>
+            </g>
+            <g transform="translate(84 7)" stroke-width="1.35">
+              <g class="rack" style="--travel:-96px">
+                <use href="#vf-retainer" transform="translate(367 12) scale(-1 1)"/>
+                <use href="#vf-retainer" transform="translate(332 93) scale(-1 1)"/>
+              </g>
+              <g class="rack" style="--travel:-58px">
+                <g transform="translate(187)">
+                  <use href="#vf-depth" fill="currentColor"/>
+                  <use href="#vf-plate" fill="white"/>
+                  <use href="#vf-bores" fill="currentColor"/>
+                  <use href="#vf-ribs"/>
+                </g>
+                <g fill="white">
+                  <use href="#vf-plate" x="180"/>
+                  <use href="#vf-plate" x="173"/>
+                  <use href="#vf-plate" x="166"/>
+                  <use href="#vf-plate" x="159"/>
+                </g>
+                <use href="#vf-bores" x="159" fill="currentColor"/>
+                <use href="#vf-ribs" x="159"/>
+              </g>
+              <g class="rack" style="--travel:-18px">
+                <use href="#vf-depth" x="88" fill="currentColor"/>
+                <use href="#vf-plate" x="88" fill="var(--orange)"/>
+                <use href="#vf-bores" x="88" fill="white"/>
+                <path d="M99 34 125 28M112 67 131 63M142 78 160 25 176 22 155 80Z"/>
+                <path d="M157 84 167 82M167 6 176 5M178 5 185 4M133 102 146 100" stroke-width="3"/>
+              </g>
+              <g class="rack" style="--travel:45px">
+                <use href="#vf-depth" fill="white"/>
+                <use href="#vf-plate" fill="currentColor"/>
+                <use href="#vf-bores" stroke="white"/>
+                <use href="#vf-ribs" stroke="white"/>
+                <path d="M0 16 27 11M75 2 103 -3M33 84 44 82 49 69M57 80 76 76M56 95 65 94" stroke="var(--orange)" stroke-width="3"/>
+                <path d="M11 34 36 29M45 103 61 100M6 20 11 19M58 70 62 58" stroke="white"/>
+                <path d="M69 95 80 97M71 89 82 91M73 83 84 85"/>
+              </g>
+              <g class="rack" style="--travel:81px">
+                <use href="#vf-retainer" x="-68" y="25"/>
+                <use href="#vf-retainer" x="-33" y="93"/>
+              </g>
             </g>
           </svg>
           <a class="underlink" href="#works">すべての実績を見る<span class="arrow" aria-hidden="true"></span></a>
         </div>
         <div class="projects">
           <button type="button" data-reveal data-work-id="marukou" aria-haspopup="dialog">
-            <span class="screen"><img src="assets/images/portfolio/marukou.jpg" alt="" width="2160" height="1350" decoding="async"></span>
+            <span class="finder"><span class="screen"><img src="assets/images/portfolio/marukou.jpg" alt="" width="2160" height="1350" decoding="async"></span></span>
             <span class="caption">
               <strong>丸幸木材店</strong><small>コーポレートサイト</small>
               <span class="inks" aria-hidden="true"></span><span class="arrow" aria-hidden="true"></span>
             </span>
           </button>
           <button type="button" data-reveal data-work-id="sunnyway" aria-haspopup="dialog">
-            <span class="screen"><img src="assets/images/portfolio/sunnyway.jpg" alt="" width="2160" height="1350" decoding="async"></span>
+            <span class="finder"><span class="screen"><img src="assets/images/portfolio/sunnyway.jpg" alt="" width="2160" height="1350" decoding="async"></span></span>
             <span class="caption">
               <strong>株式会社Sunnyway</strong><small>コーポレートサイト</small>
               <span class="inks" aria-hidden="true"></span><span class="arrow" aria-hidden="true"></span>
             </span>
           </button>
           <button type="button" data-reveal data-work-id="sunnyway-app" aria-haspopup="dialog">
-            <span class="screen"><img src="assets/images/portfolio/sunnyway-app.jpg" alt="" width="2160" height="1350" loading="lazy" decoding="async"></span>
+            <span class="finder"><span class="screen"><img src="assets/images/portfolio/sunnyway-app.jpg" alt="" width="2160" height="1350" loading="lazy" decoding="async"></span></span>
             <span class="caption">
               <strong>Sunnyway App</strong><small>マッチングアプリ開発</small>
               <span class="inks" aria-hidden="true"></span><span class="arrow" aria-hidden="true"></span>
             </span>
           </button>
           <button type="button" data-reveal data-work-id="grit" aria-haspopup="dialog">
-            <span class="screen"><img src="assets/images/portfolio/grit.jpg" alt="" width="2160" height="1350" loading="lazy" decoding="async"></span>
+            <span class="finder"><span class="screen"><img src="assets/images/portfolio/grit.jpg" alt="" width="2160" height="1350" loading="lazy" decoding="async"></span></span>
             <span class="caption">
               <strong>Grit.</strong><small>オンラインストア構築</small>
               <span class="inks" aria-hidden="true"></span><span class="arrow" aria-hidden="true"></span>
@@ -570,9 +617,9 @@
           <svg viewBox="0 0 174 108" aria-hidden="true" width="174" height="108">
             <defs>
               <g id="quote">
-                <path fill="var(--orange)" d="M0 56 63 0 76 11 36 55H66V106H0Z"/>
-                <path fill="currentColor" d="M0 56 76 11 36 55Z"/>
-                <path fill="url(#hatch)" d="M0 56 66 106H0Z"/>
+                <path d="M0 103V52L38 1H73L42 47H67V103Z" fill="currentColor"/>
+                <path d="M8 95V57H58V95Z" fill="var(--orange)"/>
+                <path d="M13 90V82L25 62H34L18 90ZM28 90 44 62H53L37 90Z" fill="currentColor"/>
               </g>
             </defs>
             <use href="#quote"/><use href="#quote" x="94"/>
@@ -607,19 +654,9 @@
             <h2>まずは、話してみませんか。</h2>
             <p>初回のご相談とお見積もりは無料です。<br>2営業日以内に返信します。</p>
           </div>
-          <svg class="return" width="760" height="520" viewBox="0 0 760 520" fill="none" aria-hidden="true">
-            <g class="sunset">
-              <circle cx="389" cy="335" r="274" fill="var(--orange)"/>
-              <g stroke="white" stroke-width="1" opacity=".65">
-                <circle cx="389" cy="335" r="307"/>
-                <circle cx="389" cy="335" r="294" stroke-width="12" stroke-dasharray="1 8.24"/>
-                <path d="M0 335H760M389 0V520M0 61H755M115 0V520M663 0V520" stroke-dasharray="40 5 4 5"/>
-              </g>
-            </g>
-            <g transform="translate(751 44) scale(-.86 .86) rotate(9 400 340)" color="var(--ink)">
-              <use href="#tancho"/>
-            </g>
-          </svg>
+          <div class="drive-detail" aria-hidden="true">
+            <img src="assets/images/hero/vf01-detail.webp" width="1336" height="1252" loading="lazy" alt="">
+          </div>
         </div>
       </a>
     </div><!-- /view-home -->
@@ -631,9 +668,27 @@
       <div class="section-header">
         <svg class="chapter-art" aria-hidden="true" width="292" height="204" viewBox="0 0 292 204">
           <use href="#register"/>
-          <g class="folded" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="white">
-            <g transform="translate(-2 21) scale(.36)">
-              <use href="#tancho" fill="none"/>
+          <g class="device" stroke="currentColor" stroke-width="2" stroke-linejoin="bevel" fill="white">
+            <g transform="translate(-9 18) skewY(-8)">
+              <path d="M47 50 68 32H128L162 104 183 50 204 32H266L205 169 182 187H109Z" fill="currentColor"/>
+              <path d="M47 50 68 32H128L107 50ZM183 50 204 32H266L245 50Z"/>
+              <path d="M107 50 128 32 162 104 146 133Z" fill="url(#fine)"/>
+              <path d="M245 50 266 32 205 169 182 187Z" fill="url(#fine)"/>
+              <path d="M233 79 253 62M228 90 248 73M223 101 243 84M218 112 238 95M213 123 233 106M208 134 228 117M203 145 223 128" stroke="currentColor" stroke-width="4"/>
+              <path d="M47 50H107L146 133 183 50H245L182 187H109Z" stroke-width="3.5" fill="currentColor"/>
+              <path d="M52 53H101L141 138 123 179H111Z" fill="var(--orange)"/>
+              <path d="M118 183 185 53H240L181 183Z" fill="currentColor" stroke="white" stroke-width="1.4"/>
+              <path d="M127 179 190 58M232 58 176 178" fill="none" stroke="var(--orange)" stroke-width="4"/>
+              <path d="M60 57 113 175M70 96H120" fill="none" stroke-width="1.8"/>
+              <path d="M86 101H112L129 138 118 161Z" fill="currentColor" stroke="none"/>
+              <path d="M102 108 118 144" stroke="white" stroke-width="2.2"/>
+              <path d="M70 37H112M208 37H250M67 42H107M203 42H245" stroke-width="1"/>
+              <path d="M183 91l-4 10M190 91l-4 10M197 91l-4 10M204 91l-4 10M211 91l-4 10" fill="none" stroke="white" stroke-width="3"/>
+              <path d="M176 106l-4 10M183 106l-4 10M190 106l-4 10M197 106l-4 10M204 106l-4 10" fill="none" stroke="white" stroke-width="3"/>
+              <path d="M169 121l-4 10M176 121l-4 10M183 121l-4 10M190 121l-4 10M197 121l-4 10" fill="none" stroke="white" stroke-width="3"/>
+              <use href="#vf-bolt" transform="translate(83 72)"/>
+            <use href="#vf-bolt" transform="translate(207 72)"/>
+            <use href="#vf-bolt" transform="translate(154 164)"/>
             </g>
           </g>
         </svg>
@@ -688,15 +743,24 @@
       <div class="section-header">
         <svg class="chapter-art" aria-hidden="true" width="292" height="204" viewBox="0 0 292 204">
           <use href="#register"/>
-          <g class="folded" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="white">
-            <path d="M38 104 139 145 252 76 160 174Z" fill="currentColor"/>
-            <path d="M38 104 139 145 160 174 64 135Z" fill="url(#fine)"/>
-            <path d="M38 86 136 127 252 59 160 156Z"/>
-            <path d="M160 156 136 127 252 59Z" fill="url(#hatch)"/>
-            <path d="M38 63 129 9 252 56 158 115Z"/>
-            <path d="M158 115 132 89 252 56Z" fill="currentColor"/>
-            <path d="M38 63 132 89 158 115Z" fill="url(#hatch)"/>
-            <path d="M89 48 138 26 194 48 142 71Z" fill="var(--orange)"/>
+          <g class="device" stroke="currentColor" stroke-width="2" stroke-linejoin="bevel" fill="white">
+            <g transform="translate(0 12)">
+              <path d="M37 112 136 157H156L255 112V134L156 180H136L37 134Z" fill="currentColor"/>
+              <path d="M42 117V132M51 121V136M60 125V140M69 129V144M78 133V148M87 137V152M96 141V156M105 145V160M114 149V164M123 153V168M132 157V172M160 157V172M169 153V168M178 149V164M187 145V160M196 141V156M205 137V152M214 133V148M223 129V144M232 125V140M241 121V136M250 117V132" stroke="white" stroke-width="4"/>
+              <use href="#vf-chip" y="62" fill="white"/>
+              <use href="#vf-chip" y="34" fill="var(--orange)"/>
+              <use href="#vf-chip" y="18" fill="currentColor"/>
+              <use href="#vf-chip" fill="white"/>
+              <path d="M73 47 146 15 219 47 146 80Z" fill="currentColor"/>
+              <path d="M82 47 146 20 210 47 146 75Z" fill="var(--orange)"/>
+              <path d="M110 47 146 32 182 47 146 62Z" fill="currentColor"/>
+              <path d="M129 47 146 40 163 47 146 54Z" fill="url(#fine)" stroke="none"/>
+              <path d="M109 28l12 5M100 32l12 5M91 36l12 5M183 28l-12 5M192 32l-12 5M201 36l-12 5M109 66l12-5M100 62l12-5M91 58l12-5M183 66l-12-5M192 62l-12-5M201 58l-12-5" stroke-width="2.6"/>
+              <use href="#vf-bolt" transform="translate(60 47) scale(0.65)"/>
+            <use href="#vf-bolt" transform="translate(232 47) scale(0.65)"/>
+            <use href="#vf-bolt" transform="translate(146 10) scale(0.65)"/>
+            <use href="#vf-bolt" transform="translate(146 84) scale(0.65)"/>
+            </g>
           </g>
         </svg>
         <h2>Services <span>事業内容</span></h2>
@@ -793,15 +857,29 @@
       <div class="section-header">
         <svg class="chapter-art" aria-hidden="true" width="292" height="204" viewBox="0 0 292 204">
           <use href="#register"/>
-          <g class="folded" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="white">
-            <g transform="rotate(-12 146 102)">
-              <path d="M60 68H248V175H60Z" fill="currentColor"/>
-              <path d="M45 54H235V162H45Z"/>
-              <path d="M45 54H235V162H45Z" fill="url(#hatch)"/>
-              <path d="M30 37H175L218 79V145H30Z"/>
-              <path d="M175 37V79H218Z" fill="currentColor"/>
-              <path d="M49 127 97 69 148 127ZM112 127 151 87 194 127Z" fill="currentColor"/>
-              <circle cx="63" cy="68" r="13" fill="var(--orange)"/>
+          <g class="device" stroke="currentColor" stroke-width="2" stroke-linejoin="bevel" fill="white">
+            <g transform="translate(4 24) scale(.96 .955) skewY(-10)">
+              <path d="M95 47 113 33H244L259 48V142L238 163H95Z" fill="currentColor"/>
+              <path d="M97 46 113 33H244L227 46Z"/>
+              <path d="M97 46H229L245 60V157H97Z" fill="var(--orange)"/>
+              <path d="M72 58 86 49H211L230 68V157L220 175H72Z" fill="currentColor"/>
+              <path d="M73 58 86 49H218L207 58Z"/>
+              <path d="M72 58H207L222 74V170H72Z" fill="url(#fine)"/>
+              <path d="M51 73 67 59H195L214 78V173L198 187H51Z" fill="currentColor"/>
+              <path d="M51 73 67 59H195L178 73Z" fill="white"/>
+              <path d="M198 89 214 78V173L198 187Z" fill="url(#fine)"/>
+              <path d="M44 73H178L198 93V177L188 187H44L34 177V83Z" stroke-width="3" fill="currentColor"/>
+              <path d="M45 100H185V173H45Z"/>
+              <path d="M45 100H141V173H45Z" fill="var(--orange)"/>
+              <path d="M45 164 70 130 93 154 112 119 141 158V173H45Z" fill="currentColor"/>
+              <path d="M77 135 93 154 112 119 104 150 96 151 92 161Z" stroke="none" fill="white"/>
+              <path d="M150 112H177V130H150Z" fill="currentColor"/>
+              <path d="M149 139H177M149 146H177M149 153H177M149 160H164" stroke-width="2.5"/>
+              <path d="M77 85H136" stroke="white" stroke-width="2"/>
+              <path d="M45 85H50M55 85H60M65 85H70" stroke="var(--orange)" stroke-width="5"/>
+              <path d="M149 81l-4 8M155 81l-4 8M161 81l-4 8M167 81l-4 8M173 81l-4 8" fill="none" stroke="white" stroke-width="2"/>
+              <use href="#vf-bolt" transform="translate(58 112) scale(0.6)"/>
+            <use href="#vf-bolt" transform="translate(173 167) scale(0.6)"/>
             </g>
           </g>
         </svg>
@@ -1019,11 +1097,28 @@
       <div class="section-header">
         <svg class="chapter-art" aria-hidden="true" width="292" height="204" viewBox="0 0 292 204">
           <use href="#register"/>
-          <g class="folded" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="white">
-            <path d="M13 73 271 21 154 177 109 109Z"/>
-            <path d="M97 105 271 21 109 109 94 153Z" fill="currentColor"/>
-            <path d="M94 153 109 109 125 133Z" fill="url(#hatch)"/>
-            <path d="M38 129 75 115M21 155 63 132M64 166 81 146" fill="none"/>
+          <g class="device" stroke="currentColor" stroke-width="2" stroke-linejoin="bevel" fill="white">
+            <g transform="translate(5 30) scale(.96 .94) skewY(-10)">
+              <path d="M36 139 59 120H233L258 140 233 181H51Z" fill="currentColor"/>
+              <path d="M36 139 59 120H226L210 139Z" fill="white"/>
+              <path d="M36 139 59 120H226L210 139Z" fill="url(#hatch)"/>
+              <path d="M53 132H218A25 25 0 1 1 218 182H53A25 25 0 1 1 53 132Z" stroke-width="3" fill="currentColor"/>
+              <path d="M52 135H218A22 22 0 1 1 218 179H52A22 22 0 1 1 52 135Z" fill="none" stroke="white" stroke-dasharray="6 3" stroke-width="2.5"/>
+              <use href="#vf-roller" transform="translate(54 157)"/>
+              <use href="#vf-roller" transform="translate(95 157)"/>
+              <use href="#vf-roller" transform="translate(136 157)"/>
+              <use href="#vf-roller" transform="translate(177 157)"/>
+              <use href="#vf-roller" transform="translate(218 157)"/>
+              <path d="M46 70 68 56H147V32L169 18 264 79 242 93 147 139V109H46L56 89Z" fill="currentColor"/>
+              <path d="M46 70 68 56H147V70ZM147 32 169 18 264 79 242 93Z" stroke-width="2.25"/>
+              <path d="M95 62H138M162 32 245 86" fill="none" stroke-width="1.25"/>
+              <path d="M46 70H147V32L242 93 147 139V109H46L56 89Z" fill="var(--orange)" stroke-width="3"/>
+              <path d="M154 44 226 92 154 128M73 76H148M73 103H147" fill="none" stroke-width="1.8"/>
+              <path d="M87 80H158V64L201 91 158 111V99H87Z" fill="currentColor"/>
+              <path d="M64 72l-4 35M72 72l-4 35M80 72l-4 35" fill="none" stroke="currentColor" stroke-width="4"/>
+              <path d="M26 77H38M17 89H44M28 101H39" fill="none" stroke-width="3.5"/>
+              <use href="#vf-bolt" transform="translate(162 91) scale(0.77)"/>
+            </g>
           </g>
         </svg>
         <h2>Flow <span>ご依頼の流れ</span></h2>
@@ -1074,14 +1169,27 @@
       <div class="section-header">
         <svg class="chapter-art" aria-hidden="true" width="292" height="204" viewBox="0 0 292 204">
           <use href="#register"/>
-          <g class="folded" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="white">
-            <path d="M116 66H262V145H234L245 176 194 145H116Z" fill="currentColor"/>
-            <path d="M28 40H194V121H108L53 155 65 121H28Z"/>
-            <path d="M53 155 65 121H108Z" fill="url(#hatch)"/>
-            <path d="M44 102H77M142 102H177"/>
-            <path d="M86 71C87 40 139 42 135 70 134 81 115 84 115 94H103C103 79 120 76 120 69 120 59 101 58 101 71Z" fill="currentColor"/>
-            <circle cx="109" cy="106" r="5" fill="currentColor"/>
-            <path d="M211 86H247M211 102H247M211 118H233" stroke="white"/>
+          <g class="device" stroke="currentColor" stroke-width="2" stroke-linejoin="bevel" fill="white">
+            <g transform="translate(0 22) skewY(-9)">
+              <path d="M137 101 159 81H240L260 100V160L243 174H225V191L210 201 181 173H137Z" fill="currentColor"/>
+              <path d="M137 99H225L243 117V166H209V197L178 166H137Z" fill="white"/>
+              <path d="M182 99H225L243 117V166H209V197L178 166H137V145Z" fill="url(#hatch)"/>
+              <path d="M52 31 68 19H193L213 39V127L196 143H136L91 173 69 185 74 140H34V51Z" fill="currentColor"/>
+              <path d="M52 31 68 19H192L177 31ZM196 52 213 39V128L196 142Z"/>
+              <path d="M196 52 213 39V128L196 142Z" fill="url(#hatch)"/>
+              <path d="M53 31H177L196 52V126L181 142H121L69 185V142H53L34 123V51Z" fill="var(--orange)" stroke-width="3"/>
+              <path d="M57 39H174L187 54V123L177 133H117L77 167V133H58L42 118V55Z" fill="currentColor" stroke-width="2"/>
+              <path d="M84 76V63L97 50H133L146 63V83L126 98V104H105V89L125 73V67H106V76Z" stroke="none"/>
+              <path d="M105 109H126V124H105Z" fill="white" stroke="none"/>
+              <path d="M201 121H236V149H201Z" fill="currentColor"/>
+              <path d="M206 128H231M206 135H231M206 142H221" stroke="var(--orange)" stroke-width="3.5"/>
+              <path d="M60 79l-4 16M66 79l-4 16M72 79l-4 16" fill="none" stroke="var(--orange)" stroke-width="3"/>
+              <path d="M159 79l-4 16M165 79l-4 16M171 79l-4 16" fill="none" stroke="var(--orange)" stroke-width="3"/>
+              <use href="#vf-bolt" transform="translate(60 57) scale(0.83)"/>
+            <use href="#vf-bolt" transform="translate(169 57) scale(0.83)"/>
+            <use href="#vf-bolt" transform="translate(60 114) scale(0.83)"/>
+            <use href="#vf-bolt" transform="translate(169 114) scale(0.83)"/>
+            </g>
           </g>
         </svg>
         <h2>FAQ <span>よくある質問</span></h2>
@@ -1214,15 +1322,27 @@
       <div class="section-header">
         <svg class="chapter-art" aria-hidden="true" width="292" height="204" viewBox="0 0 292 204">
           <use href="#register"/>
-          <g class="folded" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="white">
-            <g transform="rotate(-9 146 102)">
-              <path d="M53 74 144 10 237 74V170H53Z" fill="currentColor"/>
-              <path d="M72 41H211V155H72Z"/>
-              <path d="M94 69H186M94 84H187M94 99H157"/>
-              <path d="M53 74 146 131 237 74V170H53Z"/>
-              <path d="M53 74 146 131 53 170Z" fill="url(#hatch)"/>
-              <path d="M53 170 146 116 237 170Z"/>
-              <circle cx="146" cy="130" r="12" fill="var(--orange)"/>
+          <g class="device" stroke="currentColor" stroke-width="2" stroke-linejoin="bevel" fill="white">
+            <g transform="translate(5 29) scale(.96 .96) skewY(-12)">
+              <path d="M180 78H226V116H180Z" fill="currentColor"/>
+              <path d="M208 76 223 63H254L268 76V117L253 132H208Z" fill="currentColor"/>
+              <path d="M208 76 223 63H254L241 76Z"/>
+              <path d="M213 76H244V131H213L204 121V87Z" fill="var(--orange)"/>
+              <path d="M213 82V123M220 82V123M227 82V123" fill="none" stroke-width="3.5"/>
+              <path d="M32 58 61 34H167L195 61V153L164 179H54L32 157Z" fill="currentColor"/>
+              <path d="M32 58 61 34H167L144 53Z"/>
+              <path d="M166 75 195 61V153L164 179Z" fill="url(#fine)"/>
+              <path d="M67 38H137M57 44H128" stroke-width="1.6"/>
+              <path d="M48 52H146L166 72V159L146 179H48L28 159V72Z" fill="currentColor" stroke-width="3"/>
+              <path d="M50 59H142L158 75V155L142 171H50L36 155V75Z" fill="var(--orange)"/>
+              <path d="M125 145Q114 154 96 154C46 154 45 77 98 77C124 77 139 91 139 113C139 135 114 145 105 130C94 141 76 134 76 118C76 100 94 90 107 102L108 97H119L116 119C114 132 128 127 128 113C128 96 116 88 98 88C61 88 60 144 96 144Q109 144 119 137ZM105 115C106 103 89 104 88 117C87 129 104 128 105 115Z" fill-rule="evenodd" stroke="none" fill="currentColor"/>
+              <path d="M180 86H208M180 102H208M180 118H208" stroke-width="10"/>
+              <path d="M180 85H208M180 101H208M180 117H208" stroke="white" stroke-width="3"/>
+              <path d="M248 88H267M248 97H267M248 106H267" stroke="white" stroke-width="2.4"/>
+              <use href="#vf-bolt" transform="translate(53 76) scale(0.85)"/>
+            <use href="#vf-bolt" transform="translate(140 76) scale(0.85)"/>
+            <use href="#vf-bolt" transform="translate(53 154) scale(0.85)"/>
+            <use href="#vf-bolt" transform="translate(140 154) scale(0.85)"/>
             </g>
           </g>
         </svg>

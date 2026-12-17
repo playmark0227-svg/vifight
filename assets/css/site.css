@@ -453,7 +453,7 @@ h3 { font-size: clamp(20px, 1.62vw, 27px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .site-header, .tab-pager, .guide-band, .turn, .takeoff { display: none; }
+  .site-header, .tab-pager, .guide-band, .turn, .bench { display: none; }
   .section, #view-home { padding: 0; }
   .projects button, .work-item, .profile-table > div { break-inside: avoid; }
 }

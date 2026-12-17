@@ -19,18 +19,19 @@ site.webmanifest  Webアプリマニフェスト
 CNAME             カスタムドメイン設定（vifight.com）
 assets/
   css/site.css          トップ・共通表示・実績・会社情報
-  css/flight.css        タンチョウのポスター、サービス・人物・お問い合わせと各ページの挿絵
-  css/exhibits.css      トップの実績4件と紙飛行機
+  css/machinery.css     機械式V、サービス、代表、問い合わせと各ページの製図
+  css/exhibits.css      トップの実績4件、Vの分解図とファインダー
   css/motion.css        見出し・実績・メニュー・ボタンなどのアニメーション
   css/details.css       サービス・ご依頼の流れ・FAQ・お問い合わせ
   css/gallery-theme.css 分野別の事例と実績ギャラリーの共通スタイル
   css/legal.css         規約と404
   js/main.js            画面切替・実績・フォーム・メニュー
-  js/motion.js          翼の動き・Vの回転再生・画面内での登場・スクロール連動
+  js/motion.js          回転図・画面内での登場・スクロール連動
+  js/assembly.js        機械式Vの分解・組立とスライダー
   js/gallery-motion.js  制作事例と実績ギャラリーの表示演出
   js/guide.js           相談診断（スタイルは css/guide.css）
   images/               ロゴ（ヘッダーは draft.svg、フッターは fold.svg）、写真、実績、シェア画像
-  images/hero/          共有画像（flight.jpg）
+  images/hero/          機械式Vの静止画・アニメーションと共有画像（vf01-share.jpg）
 ```
 
 ## 編集時のルール
@@ -38,9 +39,11 @@ assets/
 - **キャッシュバージョン**: CSS / JavaScript を変更したら、読み込むHTMLの
   `?v=YYYYMMDDx` クエリを新しい値に更新してください（例: `?v=20260703b`）。
   これを忘れると訪問者に古いファイルが配信され続けます。
-- **トップの図版**　社名は `.identity`、タンチョウは `#tancho`。お問い合わせと
-  会社紹介からも同じ図形を参照します。羽ばたきは `motion.js` の `fly()` と
-  `motion.css` の翼の回転中心で調整します。イラストは静止状態でも表示されます。
+- **トップの機械式V**　社名は `.identity`、Vの静止画は `assets/images/hero/vf01.webp`。
+  Blenderで動かした36コマを、各9コマ（3列×3行）の透過WebPシート4枚に格納しています。
+  `vf01-0.webp` から `vf01-3.webp` は1コマ800×750、幅960px以下やデータ節約時に使う
+  `vf01-sm-0.webp` から `vf01-sm-3.webp` は512×480です。画像の一部を読み込めないときは
+  高解像度の静止画で表示します。動きを減らす設定では自動再生せず、手動で状態を選べます。
 - **サービス欄の製図**　`index.html` の `.projection` は、同じVの輪郭を21枚重ねたSVGです。
   `assets/js/motion.js` の `project()` で回転中の座標を計算します。
   形状や視点を変更したら、静止時の行列と寸法線を更新してください。

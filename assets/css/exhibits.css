@@ -1,5 +1,4 @@
-/* Four sheets, two spreads. Printed samples below the images use the
-   colours of each site. Trim only the white margin in the Grit capture. */
+/* The four colour samples correspond to the featured projects. */
 #selected .chapter { margin-bottom: clamp(32px, 4.1vw, 70px); }
 #selected .chapter h2 { align-items: baseline; white-space: nowrap; flex: none; }
 #selected .chapter h2 span {
@@ -7,7 +6,7 @@
   letter-spacing: -.07em;
   margin-left: -.035em;
 }
-#selected .flight { width: min(34vw, 565px); min-width: 0; }
+#selected .exploded { width: min(33vw, 540px); min-width: 0; }
 #selected .projects {
   display: grid;
   grid-template-columns: 39fr 10fr 39fr;
@@ -16,14 +15,6 @@
 #selected .projects button {
   position: relative;
   align-self: end;
-}
-#selected .projects button::before {
-  content: "";
-  position: absolute;
-  inset: -12px auto auto -12px;
-  width: 9px;
-  height: 9px;
-  background: var(--cross);
 }
 #selected [data-work-id="marukou"] { grid-column: span 2; --inks: #291a10 0 33%, #936536 33% 67%, #e2d5b9 67% 100%; }
 #selected [data-work-id="sunnyway"] { --inks: #171b33 0 33%, #ff8018 33% 67%, #f8bbc5 67% 100%; }
@@ -57,51 +48,66 @@
 }
 #selected .project-end { text-align: center; margin-top: clamp(36px,4vw,68px); }
 @media (max-width: 960px) {
-  #selected .flight { width: 27vw; }
-  #selected .flight > path { stroke-width: 1.8; stroke-dasharray: 6 7; }
+  #selected .exploded { width: 27vw; }
 }
 @media (max-width: 700px) {
-  #selected .chapter { align-items: center; margin-bottom: 39px; }
+  #selected .chapter { align-items: center; flex-wrap: wrap; gap: 22px 6px; margin-bottom: 34px; }
   #selected .chapter h2 span { font-size: clamp(46px,13.2vw,76px); }
-  #selected .flight { width: 25%; }
+  #selected .exploded { order: 1; width: min(100%, 400px); margin-inline: auto; }
   #selected .projects { display: flex; flex-direction: column; gap: 48px; }
   #selected .projects button { width: 100%; }
   #selected .projects :is([data-work-id="sunnyway"],[data-work-id="sunnyway-app"]) { width: 88%; }
   #selected .caption { font-size: clamp(18px,4.9vw,23px); }
 }
-@media (max-width: 520px) {
-  #selected .flight { position: absolute; width: 26vw; bottom: 0; left: max(68px, 19vw); }
-  #selected .flight > path { stroke-width: 2.2; stroke-dasharray: 8 8; }
+
+/* Lock the corner marks onto the work without obscuring the photographs. */
+#selected .finder {
+  --span: clamp(14px, 1.55vw, 24px);
+  --edge: linear-gradient(currentColor,currentColor);
+  position: relative;
+  display: block;
 }
-/* Flip just one corner, like turning a page. */
-#selected .screen::after {
+#selected .finder::after {
   content: "";
   position: absolute;
-  inset: auto -2px -2px auto;
-  width: 16%;
-  aspect-ratio: 1;
-  background: linear-gradient(135deg, var(--orange) 49.6%, var(--paper) 50%);
-  transform-origin: bottom right;
-  transform: scale(.32);
+  inset: -7px;
+  background:
+    var(--edge) top left,     var(--edge) top left,
+    var(--edge) top right,    var(--edge) top right,
+    var(--edge) bottom left,  var(--edge) bottom left,
+    var(--edge) bottom right, var(--edge) bottom right;
+  background-size: var(--span) 1px, 1px var(--span);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+#selected .finder::before {
+  content: "";
+  position: absolute;
+  top: -9px; left: calc(1.2 * var(--span));
+  width: 30px; height: 5px;
+  background: repeating-linear-gradient(-60deg, var(--orange) 0 3px, transparent 3px 5px);
+}
+#selected .projects button:focus-visible .finder::after {
+  color: var(--orange);
+  transform: scale(.94, .9);
+  background-size: var(--span) 3px, 3px var(--span);
+}
+@media (hover: hover) and (pointer: fine) {
+  #selected .projects button:hover .finder::after {
+    color: var(--orange);
+    transform: scale(.94, .9);
+    background-size: var(--span) 3px, 3px var(--span);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #selected .screen::after { transition: transform .42s var(--curve); }
-  #selected button:focus-visible .screen::after { transform: scale(1); }
+  #selected .finder::after { transition: transform .42s var(--curve); }
+  #selected .chapter.in-view .rack { animation: separate-plates 1.3s .18s var(--curve) backwards; }
+  #selected .chapter.in-view .axes { animation: type .8s .25s ease backwards; }
   @media (hover: hover) and (pointer: fine) {
-    #selected button:hover .screen::after { transform: scale(1); }
+    #selected .rack { transition: transform .68s var(--curve); }
+    #selected .exploded:hover .rack { transform: translateX(var(--travel)); transition-delay: .12s; }
   }
-  #selected .chapter.in-view .flight g {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: plane-flight 1.25s linear backwards;
-  }
-  #selected .chapter.in-view .flight > path { animation: type .9s .2s ease backwards; }
-  @keyframes plane-flight {
-    from { opacity: 0; transform: translate(-340px, 37px) rotate(13deg) scale(.72); }
-    30% { opacity: 1; transform: translate(-225px, 2px) rotate(8deg) scale(.8); }
-    46% { transform: translate(-170px, 9px) rotate(42deg) scale(.86); }
-    65% { transform: translate(-98px, 25px) rotate(27deg) scale(.92); }
-    82% { transform: translate(-31px, 16px) rotate(-4deg); }
-    to { transform: translate(0, 0) rotate(0); }
+  @keyframes separate-plates {
+    from { transform: translateX(var(--travel)); }
   }
 }

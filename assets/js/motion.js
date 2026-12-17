@@ -103,67 +103,6 @@
     document.querySelectorAll('[data-reveal],.work-item,.service-item,.flow-step').forEach(el => reveal.observe(el));
   }
 
-  // Project the two paper wings around their separate shoulder folds.
-  // Sample the downstroke and recovery once. Web Animations handles playback.
-  const poster = document.querySelector('.aviary');
-  const lift = poster.querySelector('.takeoff');
-  let flight = [];
-  let firstFlight = true;
-  let visible = false;
-  function fly() {
-    if (reduce.matches || document.hidden || !visible || flight.length) return;
-    firstFlight = false;
-    const segments = 64;
-    const tracks = {
-      '.wing-b': [], '.wing-a': [], '.glide': [], '.tail': [], '.dial': []
-    };
-    for (let i = 0; i <= segments; i++) {
-      const t = i / segments;
-      const swell = Math.sin(t * Math.PI) ** 2;
-      const beat = Math.sin(t * Math.PI * 2) ** 2 * (1 - .38 * t);
-      const arc = beat * 1.44;
-      const near = Math.cos(arc);
-      const far = Math.cos(.78 * arc);
-      const reach = Math.sin(arc);
-      tracks['.wing-b'].push({ transform: 'matrix(1,0,' + (-.08 * reach) + ',' + near + ',0,0)' });
-      tracks['.wing-a'].push({ transform: 'matrix(1,0,' + (.15 * reach) + ',' + far + ',0,0)' });
-      tracks['.tail'].push({ transform: 'rotate(' + (beat * 4) + 'deg)' });
-      tracks['.glide'].push({ transform: 'translate(' + (-29 * swell) + 'px,' +
-        (beat * -30 - 5 * swell) + 'px) rotate(' + (beat * 2.5) + 'deg)' });
-      tracks['.dial'].push({ transform: 'rotate(' + (Math.sin(t * 2 * Math.PI) * 9 * swell) + 'deg)' });
-    }
-    flight = Object.entries(tracks).map(([selector, frames]) =>
-      poster.querySelector(selector).animate(frames, { duration: 2480 }));
-    poster.classList.add('in-flight');
-    lift.setAttribute('aria-label', '羽ばたきを止める');
-    flight[0].onfinish = land;
-  }
-
-  function land() {
-    flight.forEach(track => track.cancel());
-    flight = [];
-    poster.classList.remove('in-flight');
-    lift.setAttribute('aria-label', 'タンチョウを羽ばたかせる');
-  }
-
-  function syncFlight() {
-    lift.hidden = reduce.matches || !poster.animate;
-    if (lift.hidden || document.hidden || !visible) land();
-    else if (firstFlight) fly();
-  }
-  lift.addEventListener('click', () => flight.length ? land() : fly());
-  document.addEventListener('visibilitychange', syncFlight);
-  reduce.addEventListener('change', syncFlight);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .15;
-      syncFlight();
-    }, { threshold: .15 }).observe(poster);
-  } else {
-    visible = true;
-    syncFlight();
-  }
-
   let framePending = false;
   function renderProgress() {
     framePending = false;

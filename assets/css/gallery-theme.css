@@ -59,10 +59,20 @@ body.works-page ::selection {
   justify-content: space-between;
   height: var(--header-height);
   padding-inline: var(--gutter);
-  background: var(--orange);
+  background: var(--ink);
+  color: white;
   border-bottom: 1px solid var(--ink);
 }
 
+.gallery-header .gallery-logo img { filter: brightness(0) invert(1); }
+.gallery-header a:not(.gallery-contact) { color:white; }
+.gallery-header a:focus-visible { outline:2px solid white; outline-offset:2px; }
+body .gallery-header a.gallery-contact {
+  color:var(--ink); background:var(--orange);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+body .gallery-header a.gallery-contact:focus-visible { outline-offset:-5px; outline-color:var(--ink); }
+body .gallery-header a.gallery-contact:hover { background:white; }
 .gallery-logo {
   display: inline-flex;
   align-items: center;
@@ -90,7 +100,7 @@ body.works-page ::selection {
 }
 
 .gallery-header nav a:not(.gallery-contact):hover {
-  text-decoration: underline 2px var(--ink);
+  text-decoration: underline 2px var(--orange);
   text-underline-offset: 6px;
 }
 .gallery-footer nav a:hover {
