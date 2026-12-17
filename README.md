@@ -27,8 +27,8 @@ assets/
   js/motion.js          Vの回転再生・画面内での登場・スクロール連動
   js/gallery-motion.js  制作事例と実績ギャラリーの表示演出
   js/guide.js           相談診断（スタイルは css/guide.css）
-  images/               ロゴ（fold.svg）、写真、実績、シェア画像
-  images/hero/          立体のV（fold.webp / fold.mp4）、共有画像（studio-share.jpg）
+  images/               ロゴ（draft.svg）、写真、実績、シェア画像
+  images/hero/          共有画像（draft-share.jpg）
 ```
 
 ## 編集時のルール
@@ -36,6 +36,10 @@ assets/
 - **キャッシュバージョン**: CSS / JavaScript を変更したら、読み込むHTMLの
   `?v=YYYYMMDDx` クエリを新しい値に更新してください（例: `?v=20260703b`）。
   これを忘れると訪問者に古いファイルが配信され続けます。
+- **トップの製図**　`index.html` の `.projection` は、同じVの輪郭を21枚重ねたSVGです。
+  `assets/js/motion.js` の `project()` で回転中の座標を計算します。
+  形状や視点を変更したら、静止時の行列と寸法線を更新してください。
+  寸法は静止時のSVG座標で見た全体の幅と高さです。
 - **アニメーションの方針**: 追加する動きは transform / opacity のみ
   （GPU合成可能なプロパティ）。常時走り続ける requestAnimationFrame ループは
   作らず、IntersectionObserver で画面外では停止させる。

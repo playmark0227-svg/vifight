@@ -1,7 +1,4 @@
 .consult-guide {
-  --guide-ink: #19191f;
-  --guide-accent: #ff702b;
-  --guide-paper: #f3f2ef;
   margin: auto;
   width: min(36rem, calc(100% - 1.5rem));
   max-height: calc(100vh - 1.5rem);
@@ -9,39 +6,50 @@
   padding: clamp(1rem, 5vw, 2rem);
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid #d3d0cb;
-  border-radius: 9px;
-  background: var(--guide-paper);
-  color: var(--guide-ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--soft);
+  color: var(--ink);
   font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
   font-weight: 500;
   line-height: 1.65;
 }
 
-.consult-guide::backdrop { background: rgb(25 25 31 / .6); }
+.consult-guide::backdrop { background: rgb(24 26 27 / .6); }
 html:has(.consult-guide[open]) { overflow: hidden; }
 .consult-guide [hidden] { display: none; }
 
 .consult-guide-top {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
   padding-bottom: .625rem;
-  border-bottom: 1px solid #d3d0cb;
+  border-bottom: 1px solid var(--line);
   font-size: .875rem;
   font-weight: 700;
 }
 
+/* 質問1・質問2・結果の進行を細い罫線で表示 */
+.consult-guide-top::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left;
+  transform: scaleX(.333);
+}
+.consult-guide:has(.consult-guide-back:not([hidden])) .consult-guide-top::after { transform: scaleX(.667); }
+.consult-guide:has(.consult-guide-contact:not([hidden])) .consult-guide-top::after { transform: scaleX(1); }
+
 .consult-guide button { min-height: 44px; }
-.consult-guide button:focus-visible { outline: 2px solid var(--guide-ink); outline-offset: 2px; }
+.consult-guide button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .consult-guide-close {
   width: 44px;
-  border: 1px solid #d3d0cb;
-  border-radius: 9px;
-  background: #fff;
-  font: 500 1.55rem/1 var(--latin, Outfit, sans-serif);
+  font: 400 1.5rem/1 var(--latin);
 }
 
 .consult-guide-step {
@@ -51,13 +59,13 @@ html:has(.consult-guide[open]) { overflow: hidden; }
   letter-spacing: .06em;
 }
 
-.consult-guide-step span { font-family: var(--latin, Outfit, sans-serif); }
+.consult-guide-step span { font-family: var(--mono); }
 
 .consult-guide-heading {
   margin-block: .625rem 1.25rem;
-  font-size: clamp(1.45rem, 5.6vw, 2.15rem);
+  font-size: clamp(1.25rem, 5vw, 1.6875rem);
   font-weight: 900;
-  line-height: 1.28;
+  line-height: 1.45;
   text-wrap: balance;
 }
 
@@ -71,16 +79,16 @@ html:has(.consult-guide[open]) { overflow: hidden; }
   justify-content: space-between;
   gap: .75rem;
   padding: .75rem 1rem;
-  border: 1px solid #d3d0cb;
-  border-radius: 9px;
-  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
   font-weight: 700;
   line-height: 1.45;
   text-align: start;
 }
 
-.consult-guide-choice:hover,
-.consult-guide-close:hover { border-color: var(--guide-ink); }
+.consult-guide-choice:hover { border-color: var(--ink); }
+.consult-guide-close:hover { background: var(--ink); color: var(--paper); }
 
 .consult-guide-choice::after {
   content: '';
@@ -92,13 +100,16 @@ html:has(.consult-guide[open]) { overflow: hidden; }
   transform: rotate(45deg);
 }
 
-.consult-guide-reason { margin-bottom: 1.5rem; }
+.consult-guide-reason {
+  margin-bottom: 1.5rem;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
 .consult-guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .consult-guide-choices:not(:empty) ~ .consult-guide-actions:has(.consult-guide-back:not([hidden])) { margin-top: .75rem; }
 
 .consult-guide-back {
   padding-inline: .5rem;
-  border-radius: 9px;
   font-size: .875rem;
   font-weight: 700;
 }
@@ -108,32 +119,20 @@ html:has(.consult-guide[open]) { overflow: hidden; }
 .consult-guide-contact {
   flex: 1 1 auto;
   padding: .7rem 1rem;
-  border-radius: 9px;
-  background: var(--guide-accent);
-  color: var(--guide-ink);
-  font-weight: 900;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
 }
 
-.consult-guide-contact:hover { text-decoration: underline; }
+.consult-guide-contact:hover { background: var(--paper); color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   .consult-guide[open]::backdrop { animation: guide-dim .2s ease-out; }
   @keyframes guide-dim { from { opacity: 0; } }
 
-  /* Carry the orange line across the existing divider as each answer lands. */
-  .consult-guide-top { position: relative; }
-  .consult-guide-top::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 2px;
-    background: var(--guide-accent);
-    transform-origin: left;
-    transform: scaleX(.333);
-    transition: transform .32s var(--curve);
-  }
-  .consult-guide:has(.consult-guide-back:not([hidden])) .consult-guide-top::after { transform: scaleX(.667); }
-  .consult-guide:has(.consult-guide-contact:not([hidden])) .consult-guide-top::after { transform: scaleX(1); }
+  .consult-guide-top::after { transition: transform .32s var(--curve); }
 
   .consult-guide button,
   .consult-guide-choice::after,

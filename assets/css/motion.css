@@ -9,7 +9,7 @@
   @keyframes cascade { from { opacity: 0; translate: 10px -8px; } }
   @keyframes travel { from { transform: translateX(-25%) skew(-22deg); opacity: .2; } }
   @keyframes spin-in { from { rotate: -130deg; scale: .45; opacity: 0; } }
-  @keyframes shadow { 47% { scale: .66 1; opacity: .6; } }
+
 
   .hero-text > .location { animation: type .48s ease-out; }
   .location::before { animation: travel .65s var(--curve) backwards; }
@@ -18,7 +18,8 @@
   .intro { animation: arrive .62s .22s var(--curve) backwards; }
   .hero-actions { animation: arrive .62s .31s var(--curve) backwards; }
   .sculpture { animation: develop .64s var(--curve); }
-  .sculpture.playing::after { animation: shadow 2.7s ease-in-out; }
+  .projection .measure { transition: opacity .33s; }
+  .turning .measure { opacity: 0; transition-duration: .12s; }
   .turn span { animation: spin-in .62s .42s var(--curve) backwards; }
   .turn svg { transition: rotate .55s var(--curve); }
   .turn:hover svg { rotate: -45deg; }
@@ -44,12 +45,12 @@
   .work-modal-close:active { transform: scale(.88); }
   @media (hover: hover) and (pointer: fine) {
     .wordmark:hover img { animation: flag .5s var(--curve); }
-    :is(.pill,.contact-link):hover { background-color: #ff9155; color: var(--ink); }
-    .dark:hover .arrow, .contact-link:hover .arrow { color: inherit; }
+    :is(.pill,.contact-link):hover { background-color: #414648; }
+    .guide-band .pill:hover { color: var(--ink); background: #e0e3e4; }
     .projects button:hover img { transform: scale(1.045); }
     :is(.underlink,.contact-link,.pill,.projects button,.inquiry):hover .arrow { transform: rotate(0deg); }
     .hero-actions .pill:hover .arrow { transform: translateY(4px) rotate(90deg); }
-    .inquiry:hover { background-color: #ff8444; }
+    .inquiry:hover { background-color: #edefef; }
     .work-modal-close:hover { transform: rotate(90deg); }
     .tab-pager a .arrow { transition: translate .32s var(--curve); }
     .tab-pager a:first-child:hover .arrow { translate: -6px; }
@@ -58,13 +59,13 @@
 
   /* A rule for reading progress and a short slide for menus. */
   .site-header::after {
-    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--orange);
+    content: ""; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--ink);
     transform-origin: left; transform: scaleX(var(--read,0)); pointer-events: none;
   }
   #navigation > a, .service-menu > a, .directory nav a { position: relative; }
   #navigation > a::before, .service-menu > a::before, .directory nav a::before {
     content: ""; position: absolute; inset: auto 0 -4px; height: 2px;
-    background: var(--orange); transform: scaleX(0); transform-origin: right;
+    background: var(--ink); transform: scaleX(0); transform-origin: right;
     transition: transform .32s var(--curve);
   }
   #navigation a:hover, #navigation a[aria-current] { text-decoration: none; }

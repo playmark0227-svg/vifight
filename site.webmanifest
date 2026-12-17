@@ -6,10 +6,10 @@
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",
-  "theme_color": "#ff702b",
+  "theme_color": "#181a1b",
   "icons": [
     {
-      "src": "assets/images/fold.svg",
+      "src": "assets/images/draft.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
