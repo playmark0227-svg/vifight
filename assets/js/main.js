@@ -52,22 +52,6 @@ header.addEventListener('focusout', event => {
 });
 window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
 
-const floatingGuide = document.querySelector('.guide-float');
-const hero = document.getElementById('hero');
-
-function updateHeader() {
-  if (!home.classList.contains('is-active') || window.innerWidth <= 960) return;
-  // Leave the wordmark and the next section's playback button unobstructed.
-  const baseline = hero.querySelector('.blueprint').getBoundingClientRect().bottom;
-  const bottom = hero.getBoundingClientRect().bottom;
-  const edge = Math.min(window.innerHeight - 24, bottom + (innerWidth >= 1300 ? 96 : 56));
-  const space = edge - baseline;
-  floatingGuide.hidden = space < 80 || bottom < Math.min(hero.offsetHeight * .78, window.innerHeight * .55);
-  if (floatingGuide.hidden) return;
-  floatingGuide.classList.toggle('compact', window.scrollY > 100 || space < 260);
-  floatingGuide.style.bottom = (window.innerHeight - edge) + 'px';
-}
-
 function showPage(hash, initial = false) {
   setMenu(false);
   if (workModal.open) workModal.close();
@@ -90,7 +74,6 @@ function showPage(hash, initial = false) {
   } else if (!initial || page !== home) {
     window.scrollTo(0, 0);
   }
-  updateHeader();
 }
 
 document.documentElement.classList.add('js');
@@ -111,9 +94,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 window.addEventListener('popstate', () => showPage(location.hash));
-window.addEventListener('scroll', updateHeader, { passive: true });
-window.addEventListener('resize', updateHeader);
-new ResizeObserver(updateHeader).observe(hero);
 showPage(location.hash, true);
 
 const questions = document.querySelectorAll('.faq-question');

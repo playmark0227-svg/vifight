@@ -28,7 +28,7 @@ assets/
   js/gallery-motion.js  制作事例と実績ギャラリーの表示演出
   js/guide.js           相談診断（スタイルは css/guide.css）
   images/               ロゴ（vifight.svg）、製図線（vifight-grid.svg）、写真、制作実績
-  images/hero/          北海道の風景写真と共有画像（vifight-type.jpg）
+  images/hero/          北海道の風景写真と共有画像（vifight-horizon.jpg）
 ```
 
 ## 編集時のルール

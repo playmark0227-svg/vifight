@@ -66,16 +66,11 @@
     display: inline-block;
     animation: rise .63s calc(.25s + .027s * var(--order)) var(--curve) backwards;
   }
-  .hero p { animation: arrive .64s .76s var(--curve) backwards; }
-  .guide-float:not(.compact) { transform-origin: 90% 90%; animation: corner .46s var(--spring) backwards; }
-  .hero:has(.drawing:not(.replaying)) ~ .guide-float:not(.compact) { animation-delay: .72s; }
-  .guide-float.compact { animation: settle .32s var(--curve) backwards; transform-origin: bottom right; }
-  @keyframes corner {
-    from { opacity: 0; transform: translateY(22px) rotate(5deg) scale(.83); }
-  }
-  @keyframes settle {
-    from { opacity: .72; transform: scale(1.07); }
-  }
+  .hero .intro { animation: arrive .64s .52s var(--curve) backwards; }
+  .sun { animation: sunrise 1.36s var(--curve) backwards; }
+  .sight { animation: register .96s var(--curve) backwards; }
+  .hero-notes { animation: arrive .64s .72s var(--curve) backwards; }
+  @keyframes sunrise { from { transform: translateY(35%); opacity: 0; } }
   @keyframes arrive {
     from { opacity: 0; transform: translateY(24px); }
   }
@@ -118,17 +113,17 @@
   /* Headings move in lines, photos appear behind a sliding orange edge. */
   .journal-head h2 .letter { animation: type .22s calc(.032s * var(--order)) ease backwards; }
   @keyframes type { from { opacity: 0; } }
-  .in-view[data-reveal]:not(.origin h2,.method-body,.landscape,.departments article),
+  .in-view[data-reveal]:not(.method-body,.landscape,.departments article),
   .in-view:is(.offer-intro,.more a,.footer-logo,.directory-links > *),
   .service-item.in-view .service-item-inner > *,
   .in-view:is(.flow-step,.message,.about-profile,.contact-grid > *) {
     animation: arrive .64s var(--curve) backwards;
   }
-  .origin h2.in-view > span, .method-body.in-view h3 span {
+  .method-body.in-view h3 span {
     animation: set-line .76s var(--curve) backwards;
     transform-origin: left bottom;
   }
-  .origin h2.in-view > span:nth-child(2), .method-body.in-view h3 span:nth-child(2) { animation-delay: .11s; }
+  .method-body.in-view h3 span:nth-child(2) { animation-delay: .11s; }
   .method-body.in-view h3 span:nth-child(3) { animation-delay: .22s; }
   .method-body.in-view .recipient { transform-origin: left; transform-box: fill-box; animation: draw-rule .52s calc(.42s + var(--n,0) * .34s) var(--curve) backwards; }
   .method-body.in-view > :not(h3,.transfer) { animation: arrive .62s .27s var(--curve) backwards; }
@@ -160,10 +155,7 @@
   .in-view:is(.story,.work-item) :is(.tag,.work-info,.story-title,.read) {
     animation-delay: calc(var(--delay,0s) + .14s);
   }
-  .story.in-view .issue::after { transform-origin: left; animation: draw-rule .65s var(--delay,0s) var(--curve) backwards; }
   @keyframes draw-rule { from { transform: scaleX(0); } }
-  .voices.in-view > p { animation: unfurl .61s var(--delay,0s) var(--curve) backwards; }
-  @keyframes unfurl { from { opacity: 0; transform: scaleY(.08); } }
   .service-map a::before { transition: transform .42s var(--curve); }
   .service-map.in-view a { animation: stack .58s var(--delay,0s) var(--spring) backwards; }
   @keyframes stack { from { opacity: 0; transform: translateY(-30px) scale(.94); } }
@@ -184,23 +176,22 @@
   :is(.contact-link,.cta):is(:hover,:focus-visible)::before {
     transform-origin: left; transform: scaleX(1);
   }
-  .round, .guide-float small { overflow: hidden; }
+  .round, .guide-inline { overflow: hidden; }
   .playback, .steps button, .work-modal-close { transition: transform .3s var(--spring); }
   .steps button:active, .playback:active, .work-modal-close:active { transform: scale(.88); }
   .playback::before { animation: bounce .3s var(--spring) backwards; }
   .playback.paused::before { animation-name: type; }
   @media (hover:hover) and (pointer:fine) {
     .nav-logo:hover img { animation: flip .45s var(--curve); }
-    :is(.guide-float,.cta,.story,.more a,.departments a):hover .arrow { animation: shoot .5s var(--curve); }
+    :is(.guide-inline,.cta,.story,.more a,.departments a):hover .arrow { animation: shoot .5s var(--curve); }
     .playback:hover:not(:active), .steps button:hover:not(:active) { transform: scale(1.09); }
     .work-modal-close:hover:not(:active) { transform: rotate(90deg); }
-    .guide-float:hover b { animation: nudge .55s var(--curve); }
-    .guide-float:hover small .arrow { animation-name: nudge; }
+
+
     .tab-pager a .arrow { transition: translate .32s var(--curve); }
     .tab-pager a:first-child:hover .arrow { translate: -6px; }
     .tab-pager a:last-child:hover .arrow { translate: 6px; }
   }
-  @keyframes nudge { 40% { transform: translateX(6px); } }
   @keyframes flip {
     33% { transform: translateY(-102%); opacity: 0; }
     34% { transform: translateY(102%); opacity: 0; }
@@ -229,5 +220,5 @@
 
 @media print, (prefers-reduced-motion: reduce) {
   .landscape picture { transform: none !important; }
-  .voices p { translate: none !important; }
+  .sky { transform: none !important; }
 }

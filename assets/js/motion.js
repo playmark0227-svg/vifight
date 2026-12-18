@@ -66,14 +66,12 @@
   });
   document.querySelectorAll(watched.join(',')).forEach(node => enter.observe(node));
 
-  const strips = document.querySelector('.voices');
+  const sun = document.querySelector('.sky');
   const landscape = document.querySelector('.landscape');
   const photo = landscape.querySelector('picture');
-  const lines = [...strips.children];
-  const distances = [52, -76, 45, -62, 80];
-  for (const row of [strips, document.querySelector('.service-map')]) {
-    [...row.children].forEach((el, i) => el.style.setProperty('--delay', i * 70 + 'ms'));
-  }
+  document.querySelectorAll('.service-map a').forEach((el, i) => {
+    el.style.setProperty('--delay', i * 70 + 'ms');
+  });
 
   const visible = new Set();
   const viewport = new IntersectionObserver(entries => {
@@ -81,11 +79,10 @@
       if (isIntersecting) visible.add(target);
       else visible.delete(target);
       target.classList.toggle('motion-paused', !isIntersecting);
-      if (isIntersecting && target === strips) strips.classList.add('in-view');
     }
     requestPaint();
   });
-  [mark, strips, landscape].forEach(el => viewport.observe(el));
+  [mark, sun, landscape].forEach(el => viewport.observe(el));
 
   // One frame per group of scroll/resize events. Read geometry before writing.
   let frame = 0;
@@ -101,12 +98,10 @@
     if (reduced.matches) return;
     const limit = Math.max(1, root.scrollHeight - innerHeight);
     const fraction = Math.min(1, Math.max(0, scrollY / limit));
-    const shift = visible.has(strips) ? progress(strips) : null;
+    const drift = visible.has(sun) ? Math.min(1, scrollY / sun.clientHeight) : null;
     const pan = visible.has(landscape) ? progress(landscape) : null;
     masthead.style.setProperty('--read', fraction.toFixed(4));
-    if (shift !== null) {
-      lines.forEach((el, i) => { el.style.translate = (shift * distances[i]).toFixed(2) + 'vw'; });
-    }
+    if (drift !== null) sun.style.transform = 'translateY(' + (-drift * 5.5).toFixed(2) + '%)';
     if (pan !== null) {
       photo.style.transform = 'translateY(' + (pan * 12).toFixed(2) + '%) scale(1.13)';
     }
@@ -122,7 +117,7 @@
     finishDrawing();
     if (!reduced.matches) requestPaint();
     else {
-      lines.forEach(el => el.style.removeProperty('translate'));
+      sun.style.removeProperty('transform');
       photo.style.removeProperty('transform');
       masthead.style.removeProperty('--read');
     }
